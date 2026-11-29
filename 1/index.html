@@ -10,7 +10,11 @@
   <meta property="og:description" content="รับจองคิว ตรวจเวลาว่างของช่างและผู้ช่วย และดูตารางนัดหมายทั้ง 3 สาขา">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
-  <meta property="og:image" content="https://mechcoderobotech.github.io/salon-studio/salon-studio.webp">
+  <meta property="og:image" content="https://mechcoderobotech.github.io/salon-studio/assets/1/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ภาพกรรไกรและหวีโลหะบนพื้นดำ">
   <meta property="og:url" content="https://mechcoderobotech.github.io/salon-studio/1/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11'/%3E%3Ctext x='11' y='36' fill='white' font-family='Arial,sans-serif' font-size='34' font-weight='bold'%3Es.%3C/text%3E%3C/svg%3E">
   <link rel="preload" as="image" href="../salon-studio.webp">
@@ -1438,7 +1442,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
       for (const service of SalonDemo.services) {
         const button = document.createElement('button');
         const thumb = document.createElement('img');
-        thumb.src = '../assets/' + service.id + '.webp';
+        thumb.src = '../assets/1/' + service.id + '.webp';
         thumb.alt = '';
         button.append(thumb, service.name);
         button.setAttribute('aria-pressed',String(selector.value === service.id));
