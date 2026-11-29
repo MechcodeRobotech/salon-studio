@@ -268,6 +268,7 @@ button:active:not(:disabled),.hero-link:active{transform:scale(.95)}
 .heading p{margin:4px 0 0;color:var(--muted);font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-radius:18px;margin-bottom:20px;border:1px solid var(--line)}
 .stat{position:relative;display:flex;align-items:center;gap:12px;padding:17px clamp(13px,2.6vw,40px);min-height:78px}
+.stats>button:hover .label,.stats>button:focus-visible .label{text-decoration:underline;text-underline-offset:3px}
 .stat+.stat:before{content:"";position:absolute;left:0;top:20%;height:60%;border-left:1px solid var(--line)}
 .stat-icon{color:#63636b}
 .stat-icon .ico{width:23px;height:23px;stroke-width:1.5}
@@ -313,6 +314,7 @@ button:active:not(:disabled),.hero-link:active{transform:scale(.95)}
 .lane{position:relative;min-height:calc(var(--levels)*39px + 10px);background-size:calc(50% / var(--hours)) 100%;background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px)}
 .appt{position:absolute;left:calc(var(--offset) + 2px);width:calc(var(--length) - 4px);top:calc(5px + var(--level)*39px);height:37px;overflow:hidden;text-align:left;background:var(--tint);border-left:3px solid var(--edge);border-radius:5px;padding:2px 5px;color:var(--deep);line-height:1.15}
 .appt:hover{outline:1px solid var(--edge)}
+.slot-tip{position:fixed;z-index:30;max-width:min(350px,calc(100vw - 12px));padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 3px 12px #0003;font:600 13px/1.5 var(--ui)}
 .appt time,.appt strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appt time{font:600 10px/1.25 var(--ui);font-variant-numeric:tabular-nums}
 .appt strong{font-size:12px;font-weight:600;margin-top:2px}
@@ -493,7 +495,7 @@ body{color:var(--ink);background:var(--canvas);font:600 14px/1.45 var(--ui)}
 .brand svg{width:34px;height:32px;color:var(--green)}
 .brand span{color:var(--ink)}
 .top-right{margin-left:auto;gap:10px}
-.branch-control,.actor,.desk-rail-tools button,.desk-section-head button,.desk-close-sheet{border-radius:10px;color:var(--ink);background:var(--surface)}
+.branch-control,.actor,.desk-close-sheet{border-radius:10px;color:var(--ink);background:var(--surface)}
 .branch-control,.actor{font-size:13px;min-height:39px;padding:0 10px}
 .branch-control select{color:var(--ink);font-weight:600;min-height:39px}
 .branch-control>span:last-child{right:8px}
@@ -508,36 +510,31 @@ body{color:var(--ink);background:var(--canvas);font:600 14px/1.45 var(--ui)}
 .nav-item.active:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--green)}
 .desk-layout{margin-left:var(--rail-w);max-width:1860px;display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,330px);align-items:start;gap:16px;padding:20px}
 .desk-center{min-width:0}
-#hero{margin-bottom:18px}
-.desk-section-head,.heading,.dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.desk-section-head{margin-bottom:10px}
-.desk-section-head h1,.heading h2{margin:0;color:var(--ink);font:800 clamp(25px,2.1vw,33px)/1.24 var(--display);letter-spacing:-.45px}
-.desk-rail-tools{display:flex;gap:4px}
-.desk-rail-tools button{height:32px;width:33px;font:600 23px/1 var(--display)}
-.desk-rail-tools button:disabled{opacity:.37}
-#desk-services{display:grid;grid-auto-flow:column;grid-auto-columns:max(150px,calc((100% - 30px)/4));gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#53575f transparent}
-.desk-service{position:relative;isolation:isolate;aspect-ratio:1.53;max-height:210px;border-radius:16px;color:white;overflow:hidden;padding:0;text-align:left;scroll-snap-align:start;background:var(--surface)}
-.desk-service img{width:100%;height:100%;object-fit:cover;display:block}
-.desk-service strong,.desk-duration{position:absolute;left:9px;border-radius:6px;padding:4px 8px;font-weight:800}
-.desk-service strong{bottom:9px;background:#161719;color:#fff;font-size:16px;line-height:1.4}
-.desk-duration{top:8px;left:auto;right:8px;background:#141415db;color:white;font-size:11px;line-height:1.35;border-radius:999px}
-.desk-service:focus-visible{outline-offset:-4px;outline-width:3px}
+#quick-services{margin:0 0 14px}
+#desk-services-title{margin:0 0 6px;font:600 12px/1.5 var(--ui);color:var(--muted)}
+#desk-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.desk-service{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:7px;min-height:50px;padding:4px 6px 4px 4px;background:var(--panel);color:var(--ink);text-align:left;border:1px solid var(--hair);border-radius:8px}
+.desk-service img{grid-area:1/1/3/2;width:38px;height:38px;align-self:center;object-fit:cover;border-radius:5px}
+.desk-service strong{grid-area:1/2;font-size:13px;align-self:end;line-height:1.4}
+.desk-duration{grid-area:2/2;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.desk-service:hover,.desk-service:focus-visible{background:var(--surface);border-color:#638275}
 .desk-service:disabled{cursor:default}
+.heading,.dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.heading h1{margin:0;color:var(--ink);font:750 clamp(23px,2vw,30px)/1.3 var(--display);letter-spacing:-.35px}
 #main,.workspace,footer{background:var(--canvas)}
 .workspace{padding:0 0 6px}
 .heading{margin:0 0 12px}
-.heading h2{font-size:24px}
 .heading p{font-size:12px;color:var(--muted);margin-top:2px}
-.heading .cta{color:#fff;background:#005fcf}
+.heading .cta{color:#052012;background:#38d77a}
 .stats{background:transparent;border:0;border-radius:0;gap:8px;margin:0 0 12px}
-.stat{border:1px solid var(--hair);border-radius:12px;min-height:60px;padding:9px 12px;gap:9px;background:var(--panel)}
+.stat{border:1px solid var(--hair);border-radius:12px;min-height:52px;padding:6px 12px;gap:9px;background:var(--panel)}
 .stat+.stat:before{display:none}
 .stat-icon{color:#87b9fa}.stat:nth-child(2) .stat-icon{color:#4fdd8c}.stat:nth-child(3) .stat-icon{color:#aeb6c5}
 .stat-icon .ico{width:18px;height:18px}
 .stat strong{color:var(--ink);font-size:23px;font-weight:800}
 .stat .label,.tiny,.who small,.heading p{color:var(--muted);font-weight:600}
 .stat .label{font-size:12px}
-.panel,.guidecard,.desk-dock,.desk-sheet{border:1px solid var(--hair);border-radius:16px;background:var(--panel);color:var(--ink)}
+.panel,.guidecard,.desk-dock,.desk-sheet{border:1px solid var(--hair);border-radius:10px;background:var(--panel);color:var(--ink)}
 .panel{margin-bottom:12px}
 .panel-head{padding:12px 15px;gap:8px}
 .panel h2,.guidecard h2,.dock-head h2{font:800 18px/1.3 var(--display);color:var(--ink);margin:0}
@@ -643,7 +640,7 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   #salon-form-dialog .sf-frame{height:100%;max-height:100%}
   #salon-form-dialog .sf-main{flex:1}
 }
-@media(max-width:1150px){:root{--rail-w:65px}.desk-layout{padding:13px;gap:12px}.global-inner{padding-inline:13px}.desk-service strong{font-size:14px}.schedule{--staff-width:94px}}
+@media(max-width:1150px){:root{--rail-w:65px}.desk-layout{padding:13px;gap:12px}.global-inner{padding-inline:13px}.schedule{--staff-width:94px}}
 @media(max-width:1023px){
   .desk-layout{grid-template-columns:minmax(0,1fr);padding-bottom:76px}
   .desk-dock{display:none}
@@ -667,7 +664,6 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   .nav-item.active:before{display:none}
   .menu-toggle{display:flex;min-width:36px;width:36px;color:var(--ink)}
   .desk-layout{margin:0;padding-inline:12px}
-  #desk-services{grid-auto-columns:max(158px,calc((100% - 30px)/4))}
   .schedule-scroll:after{background:#27292f;color:var(--muted)}
   .top-right{gap:6px}
   #salon-form-dialog[open]{inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:93dvh;border-radius:18px 18px 0 0}
@@ -685,14 +681,7 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   .actor{padding:0 6px}
   .actor #role-name,.actor>span:last-child{display:none}
   .actor #role-mark{display:grid}
-  .top-right #hero-book{padding:7px;min-height:38px;font-size:12px}
-  .top-right #hero-book .ico{width:13px;height:13px}
   .desk-layout{padding:14px 10px 74px}
-  .desk-section-head h1{font-size:25px}
-  #desk-services{grid-auto-columns:minmax(138px,45%);gap:8px}
-  .desk-service{aspect-ratio:1.32;border-radius:12px}
-  .desk-duration{font-size:10px}
-  .heading h2{font-size:22px}
   .heading .cta{font-size:12px;min-height:36px}
   .stat{min-height:55px;justify-content:flex-start;padding:6px 8px}
   .stat-icon{display:none}
@@ -703,15 +692,29 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   .panel-head{padding-inline:12px}
   .legend{gap:6px}
   .legend span,.who small{font-size:10px}
-  .footer-inner{flex-direction:row}
 }
 @media(max-width:379px){
   .brand svg{display:none}
   .brand{font-size:15px}
-  .top-right #hero-book>span{display:none}
-  .top-right #hero-book{padding-inline:7px}
   .actor{padding:0 4px}
   .menu-toggle{width:28px;min-width:28px}
+}
+
+.dock-filters b{font-variant-numeric:tabular-nums;margin-left:3px}
+.desk-app .stat:hover,.desk-app .stat:focus-visible{border-color:#648277}
+.desk-app .desk-dock .dock-row:hover,.desk-app .desk-dock .dock-row:focus-visible{background:#2c3332}
+@media(min-width:1210px){
+  :root{--rail-w:144px}
+  #navigation{padding:16px 8px;gap:4px;align-items:stretch}
+  #navigation .nav-item{min-height:46px;flex-direction:row;justify-content:flex-start;padding:8px;gap:9px;text-align:left;font-size:13px}
+  #navigation .nav-item.active:before{top:10px;bottom:10px;width:2px}
+}
+@media(max-width:640px){
+  #desk-services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desk-service{min-height:44px;grid-template-columns:32px minmax(0,1fr);column-gap:7px}
+  .desk-service img{width:32px;height:32px}
+  .desk-app .actor #role-name{display:inline;font-size:11px}
+  .desk-app .stat{border-radius:8px}
 }
 </style>
 </head>
@@ -725,27 +728,23 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
       <div class="top-right">
         <label class="branch-control"><span data-icon="pin"></span><select id="branch" aria-label="สาขาที่แสดง"></select><span data-icon="chevronDown"></span></label>
         <button class="actor" id="role-btn" type="button" aria-label="เปลี่ยนบทบาท"><span id="role-mark">A</span><span id="role-name">ผู้ดูแล</span><span data-icon="chevronDown"></span></button>
-        <button type="button" class="cta" id="hero-book"><span data-icon="plus"></span>รับจองคิว</button>
       </div>
     </div></div>
   </header>
   <div class="desk-layout">
-    <div class="desk-center">
-      <section id="hero" aria-labelledby="hero-title">
-        <div class="desk-section-head"><h1 id="hero-title">เลือกบริการรับจอง</h1><div class="desk-rail-tools" id="desk-rail-tools" hidden><button type="button" data-slide="-1" aria-label="เลื่อนดูบริการก่อนหน้า">‹</button><button type="button" data-slide="1" aria-label="เลื่อนดูบริการถัดไป">›</button></div></div>
-        <div id="desk-services" aria-label="บริการของร้าน" tabindex="0">
+    <main id="main" class="desk-center" tabindex="-1"><div class="wrap workspace">
+      <section class="heading"><div><h1 id="page-title">ตารางนัดหมาย</h1><p id="sub-title"></p></div><button class="cta" id="book-new" type="button"><span data-icon="plus"></span>รับจองคิว</button></section>
+      <section id="quick-services" aria-labelledby="desk-services-title">
+        <h2 id="desk-services-title">รับจองตามบริการ</h2>
+        <div id="desk-services">
           <button type="button" class="desk-service" data-book-service="cut"><img width="248" height="176" src="../assets/5/cut.webp" alt="" fetchpriority="high"><span class="desk-duration">60 นาที</span><strong>ตัดและจัดทรง</strong></button>
           <button type="button" class="desk-service" data-book-service="color"><img width="248" height="176" src="../assets/5/color.webp" alt=""><span class="desk-duration">120 นาที</span><strong>ทำสีผม</strong></button>
           <button type="button" class="desk-service" data-book-service="wash"><img width="248" height="176" src="../assets/5/wash.webp" alt=""><span class="desk-duration">45 นาที</span><strong>สระและไดร์</strong></button>
           <button type="button" class="desk-service" data-book-service="perm"><img width="248" height="176" src="../assets/5/perm.webp" alt=""><span class="desk-duration">120 นาที</span><strong>ดัดผม</strong></button>
         </div>
       </section>
-      <main id="main" tabindex="-1"><div class="wrap workspace">
-        <section class="heading"><div><h2 id="page-title">ตารางนัดหมาย</h2><p id="sub-title"></p></div><button class="cta" id="book-new" type="button"><span data-icon="plus"></span>รับจองคิว</button></section>
-        <div id="content"></div>
-      </div></main>
-      <footer><div class="wrap footer-inner"><span>Salon Studio</span><span>MECH CODE ROBOTECH</span></div></footer>
-    </div>
+      <div id="content"></div>
+    </div></main>
     <aside id="desk-dock" class="desk-dock" aria-label="โต๊ะนัดของสาขา"></aside>
   </div>
   <button id="desk-open-sheet" class="desk-open-sheet" type="button" aria-haspopup="dialog" aria-controls="desk-sheet"><span data-icon="calendar"></span>โต๊ะนัดของสาขา <b id="desk-count"></b><span aria-hidden="true">⌃</span></button>
@@ -1095,7 +1094,17 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
     return engine.createState(openingDay);
   }
   state=loadState();
-  let branch='central', day=openingDay, role='admin', view='schedule', ledgerFilter='all', rotationService='color';
+  const workspaceKey=key+'.workspace';
+  const ledgerChoices=[['all','นัดทั้งหมด'],['active','นัดที่ใช้งาน'],['confirmed','จองสำเร็จ'],['forced','บังคับลงคิว'],['cancelled','ยกเลิกแล้ว'],['rejected','จองไม่สำเร็จ']];
+  let saved={};
+  try { saved=JSON.parse(sessionStorage.getItem(workspaceKey)) || {}; } catch { /* Use the initial workspace. */ }
+  let branch=engine.branches.some(item=>item.id===saved.branch)?saved.branch:'central';
+  let day=/^\d{4}-\d{2}-\d{2}$/.test(saved.day)&&Number.isFinite(Date.parse(saved.day))?saved.day:openingDay;
+  let role=Object.hasOwn(roles,saved.role)?saved.role:'admin';
+  let view=Object.hasOwn(views,saved.view)?saved.view:'schedule';
+  let ledgerFilter=ledgerChoices.some(([id])=>id===saved.ledgerFilter)?saved.ledgerFilter:'all';
+  let rotationService=Object.hasOwn(services,saved.rotationService)?saved.rotationService:'color';
+  let ledgerQuery='';
   let toastTimer;
   const persist=()=>{try {localStorage.setItem(key,JSON.stringify(state));} catch {storageProblem=true;}};
   function toast(text) {const box=byId('toast');box.textContent=text;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),3200);}
@@ -1116,7 +1125,8 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   }
   function stats(rows) {
     const forced=rows.filter(r=>r.status==='forced').length;
-    return '<div class="stats">'+[['calendar','นัดทั้งหมด',rows.length],['people','นัดปกติ',rows.length-forced],['alert','บังคับลง',forced]].map(([icon,label,n])=>'<div class="stat"><div class="stat-icon">'+ico(icon)+'</div><div><span class="label">'+label+'</span><strong>'+n+'</strong></div></div>').join('')+'</div>';
+    const counts=[['active','calendar','นัดที่ใช้งาน',rows.length],['confirmed','people','นัดปกติ',rows.length-forced],['forced','alert','บังคับลง',forced]];
+    return '<div class="stats">'+counts.map(([status,icon,label,n])=>'<button type="button" class="stat" data-ledger-status="'+status+'" aria-label="เปิดรายการ'+label+' '+n+' นัด"><div class="stat-icon">'+ico(icon)+'</div><div><span class="label">'+label+'</span><strong>'+n+'</strong></div></button>').join('')+'</div>';
   }
   function lane(person, i, rows) {
     const {start,end}=engine.businessHours;
@@ -1129,7 +1139,7 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
       const offset=(from-start)*100/duration;
       const length=(Math.min(s.endMin,end)-from)*100/duration;
       const title=b.customer+' · '+s.label+' · '+s.start+'–'+s.end+(b.status==='forced'?' · บังคับลงคิว':'');
-      return '<button class="appt '+esc(s.serviceId)+(b.status==='forced'?' forced':'')+'" data-detail="'+esc(b.id)+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" style="--offset:'+offset+'%;--length:'+length+'%;--level:'+level+'"><time>'+esc(s.start)+'–'+esc(s.end)+'</time><strong>'+esc(b.customer)+' · '+esc(shortService[s.serviceId])+(b.status==='forced'?' · บังคับลง':'')+'</strong></button>';
+      return '<button class="appt '+esc(s.serviceId)+(b.status==='forced'?' forced':'')+'" data-detail="'+esc(b.id)+'" aria-label="'+esc(title)+'" style="--offset:'+offset+'%;--length:'+length+'%;--level:'+level+'"><time>'+esc(s.start)+'–'+esc(s.end)+'</time><strong>'+esc(b.customer)+' · '+esc(shortService[s.serviceId])+(b.status==='forced'?' · บังคับลง':'')+'</strong></button>';
     }).join('');
     return '<div class="staff-row" style="--levels:'+Math.max(1,tracks.length)+'"><div class="who">'+avatar(person,i)+'<div><strong>'+esc(person.name)+'</strong><small>'+(person.role==='intern'?'ผู้ช่วย · Intern':'ช่างทำผม')+'</small></div></div><div class="lane">'+chips+'</div></div>';
   }
@@ -1151,10 +1161,9 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   function ledgerView() {
     const records=state.bookings.filter(b=>b.branchId===branch && b.date===day).sort((a,b)=>a.start.localeCompare(b.start));
     const rejected=state.attempts.filter(a=>a.status==='rejected' && a.branchId===branch && a.date===day).slice().reverse();
-    const choices=[['all','นัดทั้งหมด'],['confirmed','จองสำเร็จ'],['forced','บังคับลงคิว'],['cancelled','ยกเลิกแล้ว'],['rejected','จองไม่สำเร็จ']];
-    const filter='<label>สถานะ <select id="ledger-filter">'+choices.map(([value,text])=>'<option value="'+value+'"'+(value===ledgerFilter?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
-    const rows=ledgerFilter==='rejected' ? (rejected.length?'<div class="ledger-scroll"><table class="ledger"><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>เหตุผล</th><th>สถานะ</th></tr></thead><tbody>'+rejected.map(a=>'<tr><td>'+esc(a.start)+'</td><td>'+'<button class="table-link" data-detail="'+esc(a.id)+'">'+esc(a.customer)+'</button></td><td>'+esc(serviceNames(a.serviceIds))+'</td><td>'+esc(a.reasons.join(' · '))+'</td><td>'+pill('rejected')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีคำขอจองที่ไม่สำเร็จ</div>'):rowTable(records.filter(b=>ledgerFilter==='all'||b.status===ledgerFilter));
-    return '<section class="panel"><div class="panel-head"><h2>รายการของสาขา</h2>'+dateControls()+'</div><div class="fieldrow">'+filter+'<label>ค้นหา <input id="ledger-search" type="search" placeholder="ชื่อ เวลา หรือบริการ"></label></div><div id="ledger-rows">'+rows+'</div><div id="search-empty" hidden class="empty">ไม่พบรายการที่ค้นหา</div></section>';
+    const filter='<label>สถานะ <select id="ledger-filter">'+ledgerChoices.map(([value,text])=>'<option value="'+value+'"'+(value===ledgerFilter?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
+    const rows=ledgerFilter==='rejected' ? (rejected.length?'<div class="ledger-scroll"><table class="ledger"><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>เหตุผล</th><th>สถานะ</th></tr></thead><tbody>'+rejected.map(a=>'<tr><td>'+esc(a.start)+'</td><td>'+'<button class="table-link" data-detail="'+esc(a.id)+'">'+esc(a.customer)+'</button></td><td>'+esc(serviceNames(a.serviceIds))+'</td><td>'+esc(a.reasons.join(' · '))+'</td><td>'+pill('rejected')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีคำขอจองที่ไม่สำเร็จ</div>'):rowTable(records.filter(b=>ledgerFilter==='all'||(ledgerFilter==='active' && b.status!=='cancelled')||b.status===ledgerFilter));
+    return '<section class="panel"><div class="panel-head"><h2>รายการของสาขา</h2>'+dateControls()+'</div><div class="fieldrow">'+filter+'<label>ค้นหา <input id="ledger-search" type="search" value="'+esc(ledgerQuery)+'" placeholder="ชื่อ เวลา หรือบริการ"></label></div><div id="ledger-rows">'+rows+'</div><div id="search-empty" hidden class="empty">ไม่พบรายการที่ค้นหา</div></section>';
   }
   function rotationView() {
     const selector='<label>บริการ <select id="rotation-service">'+engine.services.map(s=>'<option value="'+s.id+'"'+(s.id===rotationService?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>';
@@ -1172,16 +1181,52 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   function refresh() {
     const branchName=engine.branches.find(b=>b.id===branch).name;
     byId('navigation').innerHTML=Object.entries(views).map(([id,[name,icon]])=>'<button class="nav-item '+(id===view?'active':'')+'" data-go="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+ico(icon)+name+'</button>').join('');
-    byId('hero').hidden=view!=='schedule';byId('hero-book').hidden=!engine.canWrite(role);byId('page-title').setAttribute('aria-level',view==='schedule'?'2':'1');byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
+    byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
     byId('role-mark').textContent=roles[role][0];byId('role-name').textContent=roles[role][1];byId('role-btn').title='บทบาทปัจจุบัน '+roles[role][1]+' · เปลี่ยนบทบาท';byId('branch').value=branch;
     byId('book-new').hidden=!engine.canWrite(role)||view==='guide';
     byId('content').innerHTML=(storageProblem?'<p class="offline-note">เบราว์เซอร์นี้เก็บรายการได้จนกว่าจะปิดหน้า</p>':'')+({schedule:dayView,list:ledgerView,rotation:rotationView,guide:guideView}[view])();
     document.querySelectorAll('button[data-book-service]').forEach(button => { button.disabled = !engine.canWrite(role); });
     document.body.dataset.view = view;
+    try { sessionStorage.setItem(workspaceKey,JSON.stringify({branch,day,role,view,ledgerFilter,rotationService})); } catch { /* The active workspace remains available in memory. */ }
     document.dispatchEvent(new CustomEvent('salon:view', {detail:{view, branchId:branch, date:day, role}}));
+    if(view==='list') applyLedgerQuery();
   }
   const menuToggle = byId('menu-toggle');
   const navigation = byId('navigation');
+  const slotTip=document.createElement('div');
+  slotTip.className='slot-tip';
+  slotTip.hidden=true;
+  slotTip.setAttribute('aria-hidden','true');
+  document.body.append(slotTip);
+  let tipTimer;
+  function hideTip(){clearTimeout(tipTimer);slotTip.hidden=true;}
+  function inspectSlot(event){
+    const chip=event.target.closest('.schedule .appt');
+    if(!chip || event.pointerType==='touch')return;
+    if(![...chip.children].some(label=>label.scrollWidth>label.clientWidth+1))return hideTip();
+    clearTimeout(tipTimer);
+    slotTip.textContent=chip.getAttribute('aria-label');
+    slotTip.hidden=false;
+    const rect=chip.getBoundingClientRect();
+    const left=Math.min(Math.max(6,rect.left),window.innerWidth-slotTip.offsetWidth-6);
+    slotTip.style.left=left+'px';
+    slotTip.style.top=(rect.top>slotTip.offsetHeight+8?rect.top-slotTip.offsetHeight-5:rect.bottom+5)+'px';
+  }
+  function leaveSlot(event){
+    if(event.target.closest('.appt,.slot-tip')&&!event.relatedTarget?.closest?.('.appt,.slot-tip')) {
+      clearTimeout(tipTimer);
+      tipTimer=setTimeout(hideTip,180);
+    }
+  }
+  document.addEventListener('pointerover',inspectSlot);
+  document.addEventListener('focusin',inspectSlot);
+  document.addEventListener('pointerout',leaveSlot);
+  document.addEventListener('focusout',leaveSlot);
+  slotTip.addEventListener('pointerenter',()=>clearTimeout(tipTimer));
+  document.addEventListener('click',hideTip);
+  document.addEventListener('scroll',hideTip,true);
+  document.addEventListener('salon:view',hideTip);
+  window.addEventListener('resize',hideTip);
   const compactNav = window.matchMedia('(max-width:833px)');
   function setMenu(open, restoreFocus = false) {
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -1195,23 +1240,24 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
     if (open) navigation.querySelector('button[aria-current]')?.focus();
   });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hideTip();
     if (e.key === 'Escape' && navigation.classList.contains('open')) {
       setMenu(false, true);
     }
   });
   document.addEventListener('focusin', e => {
-    if (navigation.classList.contains('open') && !e.target.closest('.global')) setMenu(false);
+    if (navigation.classList.contains('open') && !navigation.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   document.addEventListener('click', e => {
-    if (navigation.classList.contains('open') && !e.target.closest('.global')) setMenu(false);
+    if (navigation.classList.contains('open') && !navigation.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   compactNav.addEventListener('change', () => setMenu(false));
-  function changeView(id, showHero = false) {
+  function changeView(id, goToTop = false) {
     if (!views[id]) return;
     view = id;
     setMenu(false);
     refresh();
-    if (showHero) {
+    if (goToTop) {
       window.scrollTo(0, 0);
       return;
     }
@@ -1227,17 +1273,17 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   byId('role-btn').onclick=chooseRole;
   function startBooking() { if(engine.canWrite(role))window.SalonForms.create(); }
   byId('book-new').onclick=startBooking;
-  byId('hero-book').onclick=startBooking;
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return; const a=b.dataset;
     if(a.go)changeView(a.go,b.classList.contains('brand'));
+    else if(a.ledgerStatus){ledgerFilter=a.ledgerStatus;ledgerQuery='';changeView('list');}
     else if(a.detail)window.SalonForms.detail(a.detail);
     else if(a.shift){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(a.shift));day=d.toISOString().slice(0,10);refresh();}
     else if('roles' in a)chooseRole();
     else if(a.role){role=a.role;byId('workspace-dialog').close();refresh();toast('เปลี่ยนบทบาทเป็น'+roles[role][1]);}
     else if('close' in a && b.closest('#workspace-dialog'))byId('workspace-dialog').close();
     else if('reset' in a && role==='admin')dialog('คืนค่าตารางบนอุปกรณ์นี้หรือไม่','<p>รายการจองที่เพิ่มหรือแก้ไขในตารางนี้จะถูกแทนที่ด้วยตารางตั้งต้น</p><button class="ghost" data-close>เก็บตารางปัจจุบัน</button> <button class="cta" data-confirm-reset>ยืนยันคืนค่า</button>');
-    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;view='schedule';ledgerFilter='all';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
+    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;view='schedule';ledgerFilter='all';ledgerQuery='';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
     else if(Object.hasOwn(services,a.bookService) && engine.canWrite(role))window.SalonForms.create({serviceIds:[a.bookService]});
   });
   document.addEventListener('change',e=>{
@@ -1249,9 +1295,14 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   });
   document.addEventListener('input',e=>{
     if(e.target.id!=='ledger-search')return;
-    const needle=e.target.value.trim().toLocaleLowerCase('th');const rows=[...document.querySelectorAll('#ledger-rows tbody tr')];
-    rows.forEach(tr=>tr.hidden=!tr.textContent.toLocaleLowerCase('th').includes(needle));byId('search-empty').hidden=!rows.length||rows.some(tr=>!tr.hidden);
+    ledgerQuery=e.target.value;
+    applyLedgerQuery();
   });
+  function applyLedgerQuery() {
+    const needle=ledgerQuery.trim().toLocaleLowerCase('th');
+    const rows=[...document.querySelectorAll('#ledger-rows tbody tr')];
+    rows.forEach(tr=>tr.hidden=!tr.textContent.toLocaleLowerCase('th').includes(needle));byId('search-empty').hidden=!rows.length||rows.some(tr=>!tr.hidden);
+  }
   refresh();
 })();
 </script>
@@ -1623,8 +1674,11 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
     const branch = engine.branches.find(item => item.id === ui.branchId);
     const date = dateFormatter.format(new Date(ui.date + 'T12:00:00+07:00'));
     const selected = filter === 'all' ? rows : rows.filter(item => item.status === filter);
-    const actions = filters.map(item => '<button type="button" data-dock-filter="' + item.id + '" aria-pressed="' +
-      (filter === item.id) + '">' + item.label + '</button>').join('');
+    const actions = filters.map(item => {
+      const count = item.id === 'all' ? rows.length : rows.filter(row => row.status === item.id).length;
+      return '<button type="button" data-dock-filter="' + item.id + '" aria-pressed="' +
+        (filter === item.id) + '">' + item.label + ' <b>' + count + '</b></button>';
+    }).join('');
     const heading = isSheet ? ' id="desk-sheet-title"' : '';
     const close = isSheet ? '<button type="button" class="desk-close-sheet" data-dock-close aria-label="ปิดโต๊ะนัด">×</button>' : '';
     return '<div class="dock-head"><div><h2' + heading + '>โต๊ะนัดของสาขา</h2><p>' + escape(branch.name) + ' · ' + escape(date) +
@@ -1654,17 +1708,10 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
     }
   }
 
-  function scrollControls() {
-    const limit = serviceRail.scrollWidth - serviceRail.clientWidth;
-    byId('desk-rail-tools').hidden = limit < 2;
-    const [back, next] = byId('desk-rail-tools').querySelectorAll('button');
-    back.disabled = serviceRail.scrollLeft < 2;
-    next.disabled = serviceRail.scrollLeft >= limit - 2;
-  }
-
   function renderView() {
     const view = ui.view || document.querySelector('#navigation [aria-current]')?.dataset.go || 'schedule';
     document.body.dataset.deskView = view;
+    byId('quick-services').hidden = view !== 'schedule' || !engine.canWrite(ui.role);
     document.querySelectorAll('#navigation .nav-item').forEach(item => {
       const full = item.textContent;
       item.setAttribute('aria-label', full);
@@ -1677,7 +1724,6 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
       button.querySelector('.desk-duration').textContent = service.minutes + ' นาที';
     }
     renderDock();
-    scrollControls();
   }
 
   byId('desk-open-sheet').addEventListener('click', () => {
@@ -1691,14 +1737,6 @@ footer{color:var(--muted);border-color:var(--hair);font-size:11px}.footer-inner{
   window.matchMedia('(min-width:1024px)').addEventListener('change', event => {
     if (event.matches && sheet.open) sheet.close();
   });
-  byId('desk-rail-tools').addEventListener('click', event => {
-    const button = event.target.closest('[data-slide]');
-    if (!button) return;
-    serviceRail.scrollBy({left: Number(button.dataset.slide) * (serviceRail.firstElementChild.getBoundingClientRect().width + 10),
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  });
-  serviceRail.addEventListener('scroll', scrollControls, {passive:true});
-  new ResizeObserver(scrollControls).observe(serviceRail);
   document.addEventListener('salon:view', renderView);
   renderView();
 })();

@@ -269,6 +269,7 @@ button:active:not(:disabled),.hero-link:active{transform:scale(.95)}
 .heading p{margin:4px 0 0;color:var(--muted);font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-radius:18px;margin-bottom:20px;border:1px solid var(--line)}
 .stat{position:relative;display:flex;align-items:center;gap:12px;padding:17px clamp(13px,2.6vw,40px);min-height:78px}
+.stats>button:hover .label,.stats>button:focus-visible .label{text-decoration:underline;text-underline-offset:3px}
 .stat+.stat:before{content:"";position:absolute;left:0;top:20%;height:60%;border-left:1px solid var(--line)}
 .stat-icon{color:#63636b}
 .stat-icon .ico{width:23px;height:23px;stroke-width:1.5}
@@ -314,6 +315,7 @@ button:active:not(:disabled),.hero-link:active{transform:scale(.95)}
 .lane{position:relative;min-height:calc(var(--levels)*39px + 10px);background-size:calc(50% / var(--hours)) 100%;background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px)}
 .appt{position:absolute;left:calc(var(--offset) + 2px);width:calc(var(--length) - 4px);top:calc(5px + var(--level)*39px);height:37px;overflow:hidden;text-align:left;background:var(--tint);border-left:3px solid var(--edge);border-radius:5px;padding:2px 5px;color:var(--deep);line-height:1.15}
 .appt:hover{outline:1px solid var(--edge)}
+.slot-tip{position:fixed;z-index:30;max-width:min(350px,calc(100vw - 12px));padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 3px 12px #0003;font:600 13px/1.5 var(--ui)}
 .appt time,.appt strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appt time{font:600 10px/1.25 var(--ui);font-variant-numeric:tabular-nums}
 .appt strong{font-size:12px;font-weight:600;margin-top:2px}
@@ -475,242 +477,173 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-:root {
-  --black:#080808;
-  --ink:#080808;
-  --muted:#5a5a5a;
-  --line:#d8d8d8;
-  --pearl:#f7f7f7;
-  --parchment:#fff;
-  --blue:#080808;
-  --focus:#146ef5;
-  --ui:Inter,"Segoe UI",StudioThai,"Leelawadee UI",system-ui,sans-serif;
-  --display:var(--ui);
-}
-html{scroll-padding-top:82px}
-body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1}
-.wrap{width:calc(100% - clamp(48px,8vw,144px));max-width:1520px}
-.site-top{background:white;border-bottom:1px solid var(--line)}
-.global{background:white;color:var(--ink)}
-.global-inner{height:65px;gap:clamp(18px,3.2vw,60px)}
-.brand{color:var(--ink);font:600 clamp(19px,1.58vw,25px)/1 var(--ui);letter-spacing:-1px;gap:6px;white-space:nowrap}
-.brand svg{width:34px;height:28px;fill:currentColor}
-#navigation{gap:clamp(16px,2.1vw,36px);align-self:stretch}
-.nav-item,.nav-item.active,.nav-item:hover{color:var(--ink);font-weight:500;position:relative}
-.nav-item.active:after{content:"";height:2px;position:absolute;background:var(--ink);inset:auto 0 14px}
+:root{--ink:#101010;--black:#080808;--muted:#565656;--line:#d5d5d5;--pearl:#f5f5f5;--parchment:#fff;--blue:#080808;--focus:#005fcc;--ui:Inter,"Segoe UI",StudioThai,"Leelawadee UI",sans-serif;--display:var(--ui)}
+html{scroll-padding-top:56px}
+body{background:white;font-size:16px}
+.wrap{width:calc(100% - clamp(28px,5.6vw,96px));max-width:1640px}
+.global{background:#101010}
+.global-inner{height:56px;gap:24px}
+.brand{font-size:21px;letter-spacing:-.7px;gap:6px;white-space:nowrap}
+.brand svg{width:26px;height:22px;fill:currentColor}
 .top-right{margin-left:auto;gap:15px}
-.branch-control,.actor{font-size:13px}
-#role-mark{border-radius:4px;background:var(--black);color:white;border:0;font-weight:550}
-.hero{background:var(--black);color:white}
-.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5.3vw,100px);padding-block:clamp(30px,3.3vw,64px);min-height:0}
-.hero-copy{width:100%;padding:0}
-.hero h1{font:600 clamp(45px,5.55vw,86px)/1.09 var(--display);letter-spacing:-.8px}
-.hero-lead{font:400 clamp(17px,1.4vw,23px)/1.55 var(--ui);color:#ddd;margin:16px 0 24px}
-.hero-actions{gap:clamp(14px,2.1vw,36px)}
-.cta,.hero .cta,.ghost,#salon-form-dialog .sf-action,.range-pick,.range-pick button,.fieldrow input,.fieldrow input[type=search],.fieldrow select,.mini-date input,.state-pill,.rot-list .next,.toast,.iconbtn{border-radius:4px}
-.cta{background:var(--black);color:white;font-weight:500;padding:10px 20px;font-size:15px}
-.hero .cta{color:var(--ink);background:white;font-size:16px;font-weight:550;gap:17px;padding:10px 17px}
-.hero .cta span{font-size:20px;line-height:1}
-.hero-link{color:white;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:5px}
-.hero-link span{font-size:18px}
-.service-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.service-face{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;aspect-ratio:1.65;overflow:hidden;color:var(--black);text-align:left;padding:clamp(10px,1.1vw,18px);border-radius:5px;transition:filter .15s ease}
+.global .actor,.global .branch-control,.global .branch-control select{color:white}
+.global select option{background:white;color:var(--ink)}
+#role-mark{border-radius:3px;border-color:#767676}
+@media(min-width:834px){
+  #navigation{gap:0;height:100%;align-items:stretch}
+  #navigation .nav-item{font-size:14px;color:#ddd;padding:0 clamp(8px,1.3vw,21px);font-weight:500}
+  #navigation .nav-item:hover{background:#232323;color:#fff}
+  #navigation .nav-item.active{background:#fff;color:#080808;font-weight:650}
+}
+.workspace{padding:25px 0 36px}
+#main{min-height:calc(100vh - 56px)}
+.heading{margin-bottom:17px;align-items:center}
+.heading h1{margin:0;font:650 clamp(28px,3vw,41px)/1.2 var(--display);letter-spacing:-.8px}
+.heading p{font-size:14px;margin-top:4px}
+.cta,.ghost{border-radius:4px}
+.cta{background:#101010;color:#fff}
+.cta:hover{background:#343434}
+.panel,.guidecard,.workspace-dialog,#salon-form-dialog{border-radius:5px}
+.panel-head{padding:12px 15px}
+.panel h2,.guidecard h2{font-size:19px}
+.table-link,.text-btn,.iconbtn{color:#131313}
+.table-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#aaa}
+.table-link:hover{text-decoration-color:currentColor}
+.fieldrow input,.fieldrow select,.fieldrow input[type=search],.mini-date input{border-radius:4px}
+.bubble{border-radius:4px}
+.rot-list .pos,.axis-hours,.appt time{font-family:ui-monospace,Consolas,monospace}
+.wf-board-tools{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:10px 0;border-block:1px solid var(--ink);margin-bottom:16px}
+.wf-view-pick{display:flex;border:1px solid #a3a3a3;align-items:stretch;border-radius:4px;overflow:hidden}
+.wf-view-pick button{min-height:36px;padding:3px 11px;font-size:14px}
+.wf-view-pick button[aria-pressed=true]{background:#111;color:white;font-weight:600}
+.wf-view-pick button:focus-visible{outline-offset:-3px}
+.wf-board-tools .stats{display:flex;gap:16px;margin:0 0 0 auto;border:0;background:transparent}
+.wf-board-tools .stat{min-height:0;padding:0}
+.wf-board-tools .stat::before,.wf-board-tools .stat-icon{display:none}
+.wf-board-tools .stat>div:last-child{display:flex;flex-direction:row;gap:5px;align-items:baseline}
+.wf-board-tools .stat strong{font-size:23px}
+.wf-board-tools .stat .label{font-size:12px}
+.wf-board-tools .stat:hover .label{text-decoration:underline;text-underline-offset:3px}
+.wf-board-body{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.service-board{min-width:0}
+.service-board h2{margin:0 0 8px;font-size:16px;font-weight:650}
+.wf-service-options{display:grid;gap:6px}
+.wf-service-options button{position:relative;display:flex;align-items:center;text-align:left;min-height:48px;padding:5px 7px;border:1px solid transparent;border-radius:3px;font-size:14px}
+.wf-service-options button:hover{box-shadow:inset 0 0 0 1px #333}
+.wf-service-options button[aria-pressed=true]{border-color:#111;box-shadow:inset 0 0 0 2px #111}
+.wf-service-options [data-service-all]{padding-inline:10px;background:white;border-color:#c8c8c8;font-weight:650;min-height:37px}
+.wf-service-options [data-service-all][aria-pressed=true]{background:#111;color:white}
 .face-cut{background:#7a3dff;color:white}
-.face-color{background:#ed52cb}
-.face-wash{background:#3b89ff}
-.face-perm{background:#ff6b00}
-.service-art{position:absolute;inset:2% 2% auto;width:96%;height:66%;display:block}
-.service-info{display:flex;flex-direction:column;gap:1px;pointer-events:none}
-.service-info strong{font-weight:600;line-height:1.18;font-size:clamp(15px,1.45vw,26px);letter-spacing:-.3px}
-.service-info small{font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
-.card-arrow{position:absolute;right:14px;bottom:12px;font:500 21px/1 var(--ui)}
-.service-face:hover .card-arrow{transform:translate(2px,-2px)}
-.service-face:focus-visible{outline:3px solid white;outline-offset:2px}
-#main{background:#fff}
-.workspace{padding-block:clamp(28px,3vw,52px) 48px}
-.heading{align-items:end;margin-bottom:22px}
-.heading h2{font:600 clamp(31px,3.25vw,50px)/1.16 var(--display);letter-spacing:-.45px}
-.heading p{font-size:14px;color:var(--muted);margin-top:7px}
-.stats,.panel,.guidecard{border-radius:8px}
-.stats{margin-bottom:20px}
-.stat{padding:16px clamp(14px,2.3vw,38px)}
-.stat+.stat:before{top:0;height:100%}
-.stat-icon{color:var(--black)}
-.stat strong{font-size:34px;font-weight:600}
-.stat:nth-child(2) .stat-icon,.stat:nth-child(3) .stat-icon{background:transparent}
-.panel-head{padding:15px 20px}
-.panel h2,.guidecard h2{font-size:22px;font-weight:550}
-.tools,.fieldrow{background:#f7f7f7}
-.range-pick{background:#e8e8e8}
-.range-pick button.on{background:var(--black);color:white;font-weight:500}
-.cut{--tint:#f1e9ff;--edge:#7a3dff;--deep:#452774}
-.color{--tint:#fce7f6;--edge:#c931a7;--deep:#6a245b}
-.wash{--tint:#e4efff;--edge:#3b89ff;--deep:#234a78}
-.perm{--tint:#ffecde;--edge:#ff6b00;--deep:#713c1c}
-.legend i{border-radius:2px}
-.axis,.axis>span,.ledger th{background:#f4f4f4}
-.axis-hours,.appt time,.rot-list .pos{font-family:ui-monospace,Consolas,monospace}
-.appt{border-radius:3px}
-.bubble{border-radius:4px;background:#eeeeef;color:var(--ink);font-weight:550}
-.rot-list .next{background:var(--black);color:white}
-.table-link,.text-btn,.iconbtn,.ghost{color:var(--ink)}
-.text-btn,.table-link{text-decoration:underline;text-decoration-color:#b9b9b9;text-underline-offset:3px}
-.ghost{border-color:var(--line)}
-.role-option,.workspace-dialog,#salon-form-dialog{border-radius:8px}
-.role-option.active{border-color:var(--ink)}
-.workspace-dialog,#salon-form-dialog{box-shadow:0 30px 18px rgb(0 0 0 / 4%),0 13px 13px rgb(0 0 0 / 8%),0 3px 7px rgb(0 0 0 / 9%)}
-#salon-form-dialog .sf-action-primary,#salon-form-dialog .sf-action-primary:hover,#salon-form-dialog .sf-action-warn,#salon-form-dialog .sf-action-warn:hover{background:var(--black);color:white;border-color:var(--black)}
-#salon-form-dialog .sf-choice{border-radius:4px}
-#salon-form-dialog .sf-choice:has(input:checked){border-color:var(--black);background:#f3f3f3}
-#salon-form-dialog .sf-choice input{accent-color:var(--black)}
-#salon-form-dialog .sf-field>:is(input,textarea,select),#salon-form-dialog .sf-case button{border-radius:4px}
-#salon-form-dialog .sf-result,.guidecard{border-radius:8px}
-#salon-form-dialog .sf-history summary{color:var(--ink)}
-.footer-inner{font-size:13px;padding-block:24px}
-.footer-inner span:first-child{font-weight:600;color:var(--ink);font-size:16px;letter-spacing:-.5px}
-.footer-inner span:last-child{font-size:11px;letter-spacing:1px}
-@media(max-width:1068px){
-  .global-inner{gap:18px}
-  .brand svg{width:28px}
-  #navigation{gap:14px}
-  .top-right{gap:8px}
-  .hero-copy{padding:0}
-  .hero-inner{min-height:0;gap:28px}
-}
-@media(max-width:833px){
-  html{scroll-padding-top:67px}
-  .global-inner{height:58px;justify-content:flex-start;gap:8px}
-  .menu-toggle{color:var(--ink);flex-shrink:0}
-  #navigation{top:58px;left:calc((100vw - 100%) / -2);background:white;border-bottom:1px solid var(--line);padding:5px max(24px,4vw) 14px}
-  #navigation.open{gap:0}
-  .nav-item.active:after{display:none}
-  .nav-item.active{font-weight:600;text-decoration:underline;text-underline-offset:4px}
-  .hero h1{font-size:clamp(39px,6vw,51px)}
-  .hero-lead{font-size:16px;margin:12px 0 18px}
-  .service-face{aspect-ratio:1.36}
-  .hero-actions{gap:13px}
-  .hero .cta,.hero-link{font-size:14px}
-}
-@media(max-width:640px){
-  .wrap{width:calc(100% - 36px)}
-  .global-inner{gap:5px}
-  .brand{font-size:18px}
-  .brand svg{width:22px;height:22px}
-  .branch-control,.actor{font-size:12px}
-  .hero-inner{display:block;min-height:0;padding-block:24px}
-  .hero-copy{width:100%;padding:0}
-  .hero h1{font-size:clamp(38px,8.3vw,50px);line-height:1.15}
-  .hero h1 br{display:inline}
-  .hero-lead{margin:9px 0 11px;max-width:100%;font-size:15px}
-  .hero-break{display:none}
-  .service-board{margin-top:20px;grid-template-columns:minmax(0,1fr);gap:4px}
-  .service-face{aspect-ratio:auto;min-height:44px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;padding:4px 35px 4px 72px;border-radius:4px}
-  .service-art{inset:3px auto 3px 2px;height:calc(100% - 6px);width:65px}
-  .service-info{flex-direction:row;align-items:baseline;gap:8px}
-  .service-info strong{font-size:16px}
-  .service-info small{font-size:12px}
-  .card-arrow{font-size:17px;bottom:50%;transform:translateY(50%)}
-  .service-face:hover .card-arrow{transform:translateY(50%)}
-  .workspace{padding-top:24px}
-  .heading{align-items:center;margin-bottom:14px}
-  .heading h2{font-size:30px}
-  .stat{min-height:68px;padding:8px 5px}
-  .stat strong{font-size:25px}
-}
-@media(max-width:419px){
-  .wrap{width:calc(100% - 28px)}
-  .top-right{gap:5px}
-  .actor #role-name{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .actor #role-mark{display:none}
-  .brand{gap:3px;font-size:16px}
-  .brand svg{width:19px}
-  .menu-toggle{width:34px}
-  .hero-inner{min-height:0}
-  .hero-copy{padding:0}
-  .hero h1{font-size:38px}
-  .heading h2{font-size:25px}
-  .heading .cta{white-space:nowrap}
-}
-@media(prefers-reduced-motion:reduce){.service-face{transition:none}}
-
-/* The category strip opens the workboard; each column follows its first service. */
-.hero .hero-inner{display:block;padding-block:clamp(20px,2.5vw,40px);min-height:0}
-.hero .hero-copy{display:flex;justify-content:space-between;align-items:end;width:100%;gap:20px;padding:0 0 22px}
-.hero .hero-actions{flex-shrink:0}
-.hero .hero-copy h1{font-size:clamp(38px,5.3vw,78px)}
-.service-board{display:grid;grid-template-columns:1.24fr 1fr 1fr 1fr;gap:6px;margin:0}
-.service-face{aspect-ratio:1.95;min-height:100px}
-.service-art{height:64%}
-.wf-board-body{display:grid;grid-template-columns:minmax(155px,17%) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:26px}
-.wf-board-tools h2{font-size:20px;margin:0 0 6px}
-.wf-board-tools .date-controls{flex-wrap:wrap}
-.wf-board-tools .stats{display:flex;flex-direction:column;border:0;border-block:1px solid var(--line);border-radius:0;margin-top:12px}
-.wf-board-tools .stat{min-height:0;display:block;padding:10px 0}
-.wf-board-tools .stat+.stat{border-top:1px solid var(--line)}
-.wf-board-tools .stat:before,.wf-board-tools .stat-icon{display:none}
-.wf-board-tools .stat>div:last-child{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center}
-.wf-board-tools .stat strong{font-size:24px}
-.wf-board{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;border:1px solid var(--line);border-radius:5px;overflow:hidden}
-.wf-stack{min-width:0;background:#f8f8f8;padding:0 5px 5px}
+.face-color{background:#ed52cb;color:#080808}
+.face-wash{background:#3b89ff;color:#080808}
+.face-perm{background:#ff6b00;color:#080808}
+.service-art{display:block;width:49px;height:32px;flex:none}
+.service-info{display:flex;flex-direction:column;gap:1px;font-size:14px;line-height:1.25}
+.service-info small{font-size:12px;font-weight:500}
+.card-arrow{display:none}
+.wf-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0;align-items:stretch;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.wf-stack{min-width:0;background:#f4f4f4;padding:0 6px 6px}
 .wf-stack+.wf-stack{border-left:1px solid var(--line)}
-.wf-stack h3{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:6px solid var(--category);font-size:16px;padding:10px 6px;margin:0 -5px 3px}
-.wf-stack h3 span{font-size:12px;font-weight:400;white-space:nowrap}
+.wf-stack h3{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 -6px 4px;padding:9px 10px;font-size:16px;border-top:5px solid var(--category)}
+.wf-stack h3 span{font-size:12px;font-weight:650;line-height:1.4;min-width:20px;padding:2px 5px;border-radius:3px;background:#e3e3e3;text-align:center}
 .wf-stack[data-category=cut]{--category:#7a3dff}.wf-stack[data-category=color]{--category:#ed52cb}.wf-stack[data-category=wash]{--category:#3b89ff}.wf-stack[data-category=perm]{--category:#ff6b00}
-.wf-stack p{color:var(--muted);font-size:13px;padding:4px}
-.wf-ticket{display:grid;width:100%;min-height:76px;text-align:left;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:4px;overflow-wrap:anywhere}
-.wf-ticket:hover{border-color:var(--ink)}
-.wf-ticket time{font:500 12px/1.6 ui-monospace,Consolas,monospace}
-.wf-ticket strong{font-size:15px}.wf-ticket small{font-size:12px;color:var(--muted)}.wf-ticket .wf-forced{color:#8b4304}
-.wf-ledger-detail{border-top:1px solid var(--line)}.wf-ledger-detail summary{padding:14px 4px;cursor:pointer}
-[data-view=list] #content>.panel{display:grid;grid-template-columns:minmax(180px,24%) minmax(0,1fr);align-items:start}
-.wf-ledger-tools{grid-row:1/3;border-right:1px solid var(--line);align-self:stretch;background:#f7f7f7}
+.wf-stack>p{color:var(--muted);font-size:14px;padding:5px}
+.wf-ticket{display:flex;flex-direction:column;align-items:stretch;width:100%;min-height:82px;text-align:left;padding:9px 10px;gap:2px;background:white;border:1px solid #d6d6d6;border-radius:3px;margin-bottom:5px;overflow-wrap:anywhere}
+.wf-ticket:hover{border-color:#151515}
+.wf-ticket:focus-visible{outline-offset:-2px}
+.wf-ticket-top{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.wf-ticket time{font:600 12px/1.5 ui-monospace,Consolas,monospace}
+.wf-ticket strong{font-size:16px;line-height:1.4}
+.wf-ticket small{font-size:12px;color:var(--muted)}
+.wf-ticket .wf-forced{color:#812906;background:#ffe4ce;padding:1px 5px;font-size:11px;font-weight:650;border-radius:2px}
+.wf-filtered{grid-template-columns:1fr}
+.wf-filtered .wf-ticket{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(110px,1fr) minmax(110px,1fr);align-items:center;gap:8px;min-height:50px}
+.wf-filtered .wf-ticket small:not(.wf-forced):nth-child(4){grid-column:2/-1}
+.wf-ledger-detail{border-top:1px solid var(--line)}
+.wf-ledger-detail summary{padding:13px 3px;cursor:pointer;font-weight:600;font-size:14px}
+[data-view=list] #content>.panel{display:grid;grid-template-columns:minmax(180px,21%) minmax(0,1fr);align-items:start}
+.wf-ledger-tools{grid-row:1/3;align-self:stretch;border-right:1px solid var(--line);background:#f4f4f4}
 .wf-ledger-tools .panel-head,.wf-ledger-tools .fieldrow{display:flex;flex-direction:column;align-items:start}
-.wf-ledger-tools .fieldrow{border:0}
-.wf-ledger-tools label{width:100%;display:grid}
-.wf-ledger-tools input,.wf-ledger-tools select{width:100%}
+.wf-ledger-tools .fieldrow{border:0;padding:10px 14px}
+.wf-ledger-tools label,.wf-ledger-tools input,.wf-ledger-tools select{width:100%}
+.wf-ledger-tools label{display:grid}
+.wf-ledger-tools .iconbtn{min-width:29px}
 [data-view=list] #ledger-rows{min-width:0}
-[data-view=rotation] #content{display:grid;grid-template-columns:minmax(165px,24%) minmax(0,1fr);gap:18px;align-items:start}
-.wf-roster-tools{border-block:3px solid var(--ink);padding-block:12px}
+[data-view=rotation] #content{display:grid;grid-template-columns:minmax(150px,22%) minmax(0,1fr);gap:18px;align-items:start}
+.wf-roster-tools{border-block:3px solid #111;padding-block:12px}
 .wf-roster-tools .panel,.wf-roster-tools .fieldrow{border:0;background:transparent;margin:0;padding:0}
 .wf-roster-tools label{width:100%;display:grid}
 [data-view=rotation] .rot-grid{gap:0;border:1px solid var(--line)}
 [data-view=rotation] .rot-grid .panel{border:0;border-radius:0;margin:0}
 [data-view=rotation] .rot-grid .panel+.panel{border-left:1px solid var(--line)}
-[data-view=rotation] .rot-grid .panel-head{border-top:6px solid #7a3dff}
+[data-view=rotation] .rot-grid .panel-head{border-top:5px solid #7a3dff}
 [data-view=rotation] .rot-grid .panel+.panel .panel-head{border-color:#ed52cb}
-[data-view=guide] .guide-grid{grid-template-columns:1fr;gap:0;border-top:3px solid var(--ink)}
-[data-view=guide] .guidecard{display:grid;grid-template-columns:1fr 1.4fr auto;gap:16px;align-items:center;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:18px 4px}
+.rot-list .next{background:#111;color:white;border-radius:3px}
+[data-view=guide] .guide-grid{grid-template-columns:1fr;gap:0;border-top:3px solid #111}
+[data-view=guide] .guidecard{display:grid;grid-template-columns:1fr 1.4fr auto;gap:16px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 4px}
 [data-view=guide] .guidecard p{margin:0}
 [data-view=guide] .guidecard .ghost{grid-column:3;justify-self:end}
-@media(min-width:801px){
- #salon-form-dialog .sf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- #salon-form-dialog .sf-grid>label{grid-column:span 2}
- #salon-form-dialog .sf-grid>.sf-full{grid-column:1/-1}
- #salon-form-dialog .sf-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
- #salon-form-dialog .sf-choice{align-items:start}
+#salon-form-dialog .sf-action,#salon-form-dialog .sf-choice,#salon-form-dialog .sf-case button,#salon-form-dialog .sf-field>:is(input,select,textarea){border-radius:4px}
+#salon-form-dialog .sf-choice:has(input:checked){border-color:#111;background:#eee}
+#salon-form-dialog .sf-choice input{accent-color:#111}
+@media(max-width:980px){
+  .global-inner{gap:12px}.top-right{gap:8px}
+  .wf-board-body{grid-template-columns:1fr}
+  .service-board{display:flex;align-items:center;gap:10px}
+  .service-board h2{margin:0;font-size:14px}
+  .wf-service-options{display:flex;gap:4px;min-width:0;overflow:auto;padding:3px}
+  .wf-service-options button{flex:none;min-height:42px;padding:4px 8px}
+  .service-art{width:32px;height:23px}
+  .service-info small{display:none}
 }
-@media(max-width:1000px){
- .wf-board-body{grid-template-columns:1fr}
- .wf-board-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
- .wf-board-tools h2{margin:0}.wf-board-tools .stats{margin:0 0 0 auto;flex-direction:row;gap:9px;border:0}
- .wf-board-tools .stat+.stat{border:0}.wf-board-tools .stat>div:last-child{gap:4px}
- .wf-board-tools .stat strong{font-size:18px}
+@media(max-width:833px){
+  #navigation{top:56px;left:calc((100vw - 100%)/-2);background:#101010}
+  #navigation .nav-item{gap:9px}
+  #navigation .nav-item .ico{display:block}
+  .global-inner{justify-content:flex-start}
+  .wf-board-tools .stats{gap:10px}
+  .wf-view-pick button{min-height:42px}
+  .wf-service-options button{min-height:44px}
 }
 @media(max-width:700px){
- .hero .hero-copy{display:block;padding-bottom:12px}
- .hero .hero-actions{margin-top:7px}
- .service-board{grid-template-columns:repeat(2,minmax(0,1fr))}
- .service-face{min-height:82px;display:block;padding:35px 8px 6px;aspect-ratio:auto}
- .service-art{left:5px;top:1px;width:76px;height:34px}
- .service-info{display:grid;gap:0}.card-arrow{right:8px;bottom:12px;transform:none}
- .wf-board{grid-template-columns:repeat(2,minmax(0,1fr))}
- .wf-stack:nth-child(3){border-left:0}
- .wf-board-tools .stats{width:100%;justify-content:space-between}.wf-board-tools .stat{padding:0}
- [data-view=list] #content>.panel,[data-view=rotation] #content{grid-template-columns:1fr}
- .wf-ledger-tools{grid-row:auto;border:0}.wf-ledger-tools .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .wf-roster-tools .annotation{margin:8px 0 0}
- [data-view=guide] .guidecard{display:flex;align-items:start;flex-direction:column;gap:7px}
+  .global-inner{height:52px;gap:3px}.brand{font-size:17px}.brand svg{width:20px}.top-right{gap:6px}
+  #navigation{top:52px}.menu-toggle{width:36px}
+  .workspace{padding-block:16px 27px}
+  .heading{margin-bottom:10px}.heading h1{font-size:clamp(24px,6.2vw,30px)}.heading p{font-size:13px}
+  .wf-board-tools{gap:6px;justify-content:space-between;padding-block:6px;margin-bottom:8px}
+  .wf-board-tools .stats{margin:0;justify-content:space-between;flex-basis:100%;padding:0 2px}
+  .wf-board-tools .stat strong{font-size:19px}.wf-board-tools .stat .label{font-size:12px}
+  .wf-board-tools .iconbtn{min-width:32px}
+  .wf-view-pick button{padding-inline:7px;font-size:13px}
+  .service-board{display:block}.service-board h2{margin:0 0 3px}
+  .wf-board-body{gap:6px}.wf-service-options{padding:2px 2px 5px}
+  .wf-service-options [data-service-all]{padding-inline:8px}
+  .wf-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf-stack:nth-child(3){border-left:0}.wf-stack h3{font-size:14px}
+  .wf-filtered{grid-template-columns:1fr}
+  .wf-filtered .wf-ticket{grid-template-columns:minmax(80px,.8fr) minmax(0,1fr);gap:4px}
+  .wf-filtered .wf-ticket>small{grid-column:2}
+  .wf-ticket{padding:7px 8px}.wf-ticket strong{font-size:15px}
+  [data-view=list] #content>.panel,[data-view=rotation] #content{grid-template-columns:1fr}
+  .wf-ledger-tools{grid-row:auto;border:0}.wf-ledger-tools .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  [data-view=list] #ledger-rows .ledger-scroll{overflow:visible}
+  [data-view=list] .ledger,[data-view=list] .ledger :is(thead,tbody){display:block;white-space:normal}
+  [data-view=list] .ledger tr{display:grid;grid-template-columns:minmax(61px,.75fr) minmax(0,1.4fr) auto;grid-template-areas:"time person state" "time service state" "time staff state";align-items:center;column-gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+  [data-view=list] .ledger thead tr{background:#f4f4f4}
+  [data-view=list] .ledger :is(th,td){padding:0;border:0;font-size:13px}
+  [data-view=list] .ledger th:nth-child(3),[data-view=list] .ledger th:nth-child(4){display:none}
+  [data-view=list] .ledger :is(th,td):nth-child(1){grid-area:time;align-self:start;font-variant-numeric:tabular-nums}
+  [data-view=list] .ledger :is(th,td):nth-child(2){grid-area:person}
+  [data-view=list] .ledger td:nth-child(2) button{font-weight:650}
+  [data-view=list] .ledger td:nth-child(3){grid-area:service}
+  [data-view=list] .ledger td:nth-child(4){grid-area:staff;color:var(--muted)}
+  [data-view=list] .ledger :is(th,td):nth-child(5){grid-area:state;align-self:start}
+  [data-view=list] .ledger .table-link{min-height:32px}
+  [data-view=list] .ledger .state-pill{padding:2px 5px;font-size:11px}
+  .wf-roster-tools .annotation{margin:8px 0 0}
+  [data-view=guide] .guidecard{display:flex;align-items:start;flex-direction:column;gap:7px}
 }
+@media(max-width:390px){.wrap{width:calc(100% - 20px)}.brand{gap:2px}.wf-board-tools .date-controls{gap:0}.wf-board-tools .mini-date input{width:114px;padding-inline:5px}}
 </style>
 </head>
 <body>
@@ -731,16 +664,13 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
       </div>
     </div>
   </header>
-  <section class="hero" id="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1 id="hero-title">จัดคิวตามบริการ</h1>
-        <div class="hero-actions">
-          <button class="cta" id="hero-book">รับจองคิว <span aria-hidden="true">↗</span></button>
-          <a class="hero-link" href="#main">ดูตารางนัดหมาย <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <section class="service-board" aria-label="บริการของร้าน">
+  <main id="main" tabindex="-1">
+    <div class="wrap workspace">
+      <section class="heading"><div><h1 id="page-title">ตารางนัดหมาย</h1><p id="sub-title"></p></div><button class="cta" id="book-new"><span data-icon="plus"></span>รับจองคิว</button></section>
+      <section class="service-board" id="wf-service-filters" aria-labelledby="hero-title" hidden>
+        <h2 id="hero-title">จัดคิวตามบริการ</h2>
+        <div class="wf-service-options" role="group" aria-label="กรองกระดานตามบริการ">
+        <button type="button" data-service-all>ทุกบริการ</button>
         <button class="service-face face-cut" data-service-card="cut">
           <svg class="service-art" viewBox="0 0 300 136" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <g fill="none" stroke="currentColor" stroke-width="11">
@@ -777,12 +707,8 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
           </svg>
           <span class="service-info"><strong data-svc-name>ดัดผม</strong><small data-svc-duration>120 นาที</small></span><span class="card-arrow" aria-hidden="true">↗</span>
         </button>
+        </div>
       </section>
-    </div>
-  </section>
-  <main id="main" tabindex="-1">
-    <div class="wrap workspace">
-      <section class="heading"><div><h2 id="page-title">ตารางนัดหมาย</h2><p id="sub-title"></p></div><button class="cta" id="book-new"><span data-icon="plus"></span>รับจองคิว</button></section>
       <div id="content"></div>
     </div>
   </main>
@@ -1133,7 +1059,17 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
     return engine.createState(openingDay);
   }
   state=loadState();
-  let branch='central', day=openingDay, role='admin', view='schedule', ledgerFilter='all', rotationService='color';
+  const workspaceKey=key+'.workspace';
+  const ledgerChoices=[['all','นัดทั้งหมด'],['active','นัดที่ใช้งาน'],['confirmed','จองสำเร็จ'],['forced','บังคับลงคิว'],['cancelled','ยกเลิกแล้ว'],['rejected','จองไม่สำเร็จ']];
+  let saved={};
+  try { saved=JSON.parse(sessionStorage.getItem(workspaceKey)) || {}; } catch { /* Use the initial workspace. */ }
+  let branch=engine.branches.some(item=>item.id===saved.branch)?saved.branch:'central';
+  let day=/^\d{4}-\d{2}-\d{2}$/.test(saved.day)&&Number.isFinite(Date.parse(saved.day))?saved.day:openingDay;
+  let role=Object.hasOwn(roles,saved.role)?saved.role:'admin';
+  let view=Object.hasOwn(views,saved.view)?saved.view:'schedule';
+  let ledgerFilter=ledgerChoices.some(([id])=>id===saved.ledgerFilter)?saved.ledgerFilter:'all';
+  let rotationService=Object.hasOwn(services,saved.rotationService)?saved.rotationService:'color';
+  let ledgerQuery='';
   let toastTimer;
   const persist=()=>{try {localStorage.setItem(key,JSON.stringify(state));} catch {storageProblem=true;}};
   function toast(text) {const box=byId('toast');box.textContent=text;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),3200);}
@@ -1154,7 +1090,8 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
   }
   function stats(rows) {
     const forced=rows.filter(r=>r.status==='forced').length;
-    return '<div class="stats">'+[['calendar','นัดทั้งหมด',rows.length],['people','นัดปกติ',rows.length-forced],['alert','บังคับลง',forced]].map(([icon,label,n])=>'<div class="stat"><div class="stat-icon">'+ico(icon)+'</div><div><span class="label">'+label+'</span><strong>'+n+'</strong></div></div>').join('')+'</div>';
+    const counts=[['active','calendar','นัดที่ใช้งาน',rows.length],['confirmed','people','นัดปกติ',rows.length-forced],['forced','alert','บังคับลง',forced]];
+    return '<div class="stats">'+counts.map(([status,icon,label,n])=>'<button type="button" class="stat" data-ledger-status="'+status+'" aria-label="เปิดรายการ'+label+' '+n+' นัด"><div class="stat-icon">'+ico(icon)+'</div><div><span class="label">'+label+'</span><strong>'+n+'</strong></div></button>').join('')+'</div>';
   }
   function lane(person, i, rows) {
     const {start,end}=engine.businessHours;
@@ -1167,7 +1104,7 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
       const offset=(from-start)*100/duration;
       const length=(Math.min(s.endMin,end)-from)*100/duration;
       const title=b.customer+' · '+s.label+' · '+s.start+'–'+s.end+(b.status==='forced'?' · บังคับลงคิว':'');
-      return '<button class="appt '+esc(s.serviceId)+(b.status==='forced'?' forced':'')+'" data-detail="'+esc(b.id)+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" style="--offset:'+offset+'%;--length:'+length+'%;--level:'+level+'"><time>'+esc(s.start)+'–'+esc(s.end)+'</time><strong>'+esc(b.customer)+' · '+esc(shortService[s.serviceId])+(b.status==='forced'?' · บังคับลง':'')+'</strong></button>';
+      return '<button class="appt '+esc(s.serviceId)+(b.status==='forced'?' forced':'')+'" data-detail="'+esc(b.id)+'" aria-label="'+esc(title)+'" style="--offset:'+offset+'%;--length:'+length+'%;--level:'+level+'"><time>'+esc(s.start)+'–'+esc(s.end)+'</time><strong>'+esc(b.customer)+' · '+esc(shortService[s.serviceId])+(b.status==='forced'?' · บังคับลง':'')+'</strong></button>';
     }).join('');
     return '<div class="staff-row" style="--levels:'+Math.max(1,tracks.length)+'"><div class="who">'+avatar(person,i)+'<div><strong>'+esc(person.name)+'</strong><small>'+(person.role==='intern'?'ผู้ช่วย · Intern':'ช่างทำผม')+'</small></div></div><div class="lane">'+chips+'</div></div>';
   }
@@ -1189,10 +1126,9 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
   function ledgerView() {
     const records=state.bookings.filter(b=>b.branchId===branch && b.date===day).sort((a,b)=>a.start.localeCompare(b.start));
     const rejected=state.attempts.filter(a=>a.status==='rejected' && a.branchId===branch && a.date===day).slice().reverse();
-    const choices=[['all','นัดทั้งหมด'],['confirmed','จองสำเร็จ'],['forced','บังคับลงคิว'],['cancelled','ยกเลิกแล้ว'],['rejected','จองไม่สำเร็จ']];
-    const filter='<label>สถานะ <select id="ledger-filter">'+choices.map(([value,text])=>'<option value="'+value+'"'+(value===ledgerFilter?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
-    const rows=ledgerFilter==='rejected' ? (rejected.length?'<div class="ledger-scroll"><table class="ledger"><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>เหตุผล</th><th>สถานะ</th></tr></thead><tbody>'+rejected.map(a=>'<tr><td>'+esc(a.start)+'</td><td>'+'<button class="table-link" data-detail="'+esc(a.id)+'">'+esc(a.customer)+'</button></td><td>'+esc(serviceNames(a.serviceIds))+'</td><td>'+esc(a.reasons.join(' · '))+'</td><td>'+pill('rejected')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีคำขอจองที่ไม่สำเร็จ</div>'):rowTable(records.filter(b=>ledgerFilter==='all'||b.status===ledgerFilter));
-    return '<section class="panel"><div class="panel-head"><h2>รายการของสาขา</h2>'+dateControls()+'</div><div class="fieldrow">'+filter+'<label>ค้นหา <input id="ledger-search" type="search" placeholder="ชื่อ เวลา หรือบริการ"></label></div><div id="ledger-rows">'+rows+'</div><div id="search-empty" hidden class="empty">ไม่พบรายการที่ค้นหา</div></section>';
+    const filter='<label>สถานะ <select id="ledger-filter">'+ledgerChoices.map(([value,text])=>'<option value="'+value+'"'+(value===ledgerFilter?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
+    const rows=ledgerFilter==='rejected' ? (rejected.length?'<div class="ledger-scroll"><table class="ledger"><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>เหตุผล</th><th>สถานะ</th></tr></thead><tbody>'+rejected.map(a=>'<tr><td>'+esc(a.start)+'</td><td>'+'<button class="table-link" data-detail="'+esc(a.id)+'">'+esc(a.customer)+'</button></td><td>'+esc(serviceNames(a.serviceIds))+'</td><td>'+esc(a.reasons.join(' · '))+'</td><td>'+pill('rejected')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีคำขอจองที่ไม่สำเร็จ</div>'):rowTable(records.filter(b=>ledgerFilter==='all'||(ledgerFilter==='active' && b.status!=='cancelled')||b.status===ledgerFilter));
+    return '<section class="panel"><div class="panel-head"><h2>รายการของสาขา</h2>'+dateControls()+'</div><div class="fieldrow">'+filter+'<label>ค้นหา <input id="ledger-search" type="search" value="'+esc(ledgerQuery)+'" placeholder="ชื่อ เวลา หรือบริการ"></label></div><div id="ledger-rows">'+rows+'</div><div id="search-empty" hidden class="empty">ไม่พบรายการที่ค้นหา</div></section>';
   }
   function rotationView() {
     const selector='<label>บริการ <select id="rotation-service">'+engine.services.map(s=>'<option value="'+s.id+'"'+(s.id===rotationService?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>';
@@ -1210,16 +1146,52 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
   function refresh() {
     const branchName=engine.branches.find(b=>b.id===branch).name;
     byId('navigation').innerHTML=Object.entries(views).map(([id,[name,icon]])=>'<button class="nav-item '+(id===view?'active':'')+'" data-go="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+ico(icon)+name+'</button>').join('');
-    byId('hero').hidden=view!=='schedule';byId('hero-book').hidden=!engine.canWrite(role);byId('page-title').setAttribute('aria-level',view==='schedule'?'2':'1');byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
+    byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
     byId('role-mark').textContent=roles[role][0];byId('role-name').textContent=roles[role][1];byId('role-btn').title='บทบาทปัจจุบัน '+roles[role][1]+' · เปลี่ยนบทบาท';byId('branch').value=branch;
     byId('book-new').hidden=!engine.canWrite(role)||view==='guide';
     byId('content').innerHTML=(storageProblem?'<p class="offline-note">เบราว์เซอร์นี้เก็บรายการได้จนกว่าจะปิดหน้า</p>':'')+({schedule:dayView,list:ledgerView,rotation:rotationView,guide:guideView}[view])();
     document.querySelectorAll('button[data-book-service]').forEach(button => { button.disabled = !engine.canWrite(role); });
     document.body.dataset.view = view;
+    try { sessionStorage.setItem(workspaceKey,JSON.stringify({branch,day,role,view,ledgerFilter,rotationService})); } catch { /* The active workspace remains available in memory. */ }
     document.dispatchEvent(new CustomEvent('salon:view', {detail:{view, branchId:branch, date:day, role}}));
+    if(view==='list') applyLedgerQuery();
   }
   const menuToggle = byId('menu-toggle');
   const navigation = byId('navigation');
+  const slotTip=document.createElement('div');
+  slotTip.className='slot-tip';
+  slotTip.hidden=true;
+  slotTip.setAttribute('aria-hidden','true');
+  document.body.append(slotTip);
+  let tipTimer;
+  function hideTip(){clearTimeout(tipTimer);slotTip.hidden=true;}
+  function inspectSlot(event){
+    const chip=event.target.closest('.schedule .appt');
+    if(!chip || event.pointerType==='touch')return;
+    if(![...chip.children].some(label=>label.scrollWidth>label.clientWidth+1))return hideTip();
+    clearTimeout(tipTimer);
+    slotTip.textContent=chip.getAttribute('aria-label');
+    slotTip.hidden=false;
+    const rect=chip.getBoundingClientRect();
+    const left=Math.min(Math.max(6,rect.left),window.innerWidth-slotTip.offsetWidth-6);
+    slotTip.style.left=left+'px';
+    slotTip.style.top=(rect.top>slotTip.offsetHeight+8?rect.top-slotTip.offsetHeight-5:rect.bottom+5)+'px';
+  }
+  function leaveSlot(event){
+    if(event.target.closest('.appt,.slot-tip')&&!event.relatedTarget?.closest?.('.appt,.slot-tip')) {
+      clearTimeout(tipTimer);
+      tipTimer=setTimeout(hideTip,180);
+    }
+  }
+  document.addEventListener('pointerover',inspectSlot);
+  document.addEventListener('focusin',inspectSlot);
+  document.addEventListener('pointerout',leaveSlot);
+  document.addEventListener('focusout',leaveSlot);
+  slotTip.addEventListener('pointerenter',()=>clearTimeout(tipTimer));
+  document.addEventListener('click',hideTip);
+  document.addEventListener('scroll',hideTip,true);
+  document.addEventListener('salon:view',hideTip);
+  window.addEventListener('resize',hideTip);
   const compactNav = window.matchMedia('(max-width:833px)');
   function setMenu(open, restoreFocus = false) {
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -1233,23 +1205,24 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
     if (open) navigation.querySelector('button[aria-current]')?.focus();
   });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hideTip();
     if (e.key === 'Escape' && navigation.classList.contains('open')) {
       setMenu(false, true);
     }
   });
   document.addEventListener('focusin', e => {
-    if (navigation.classList.contains('open') && !e.target.closest('.global')) setMenu(false);
+    if (navigation.classList.contains('open') && !navigation.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   document.addEventListener('click', e => {
-    if (navigation.classList.contains('open') && !e.target.closest('.global')) setMenu(false);
+    if (navigation.classList.contains('open') && !navigation.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   compactNav.addEventListener('change', () => setMenu(false));
-  function changeView(id, showHero = false) {
+  function changeView(id, goToTop = false) {
     if (!views[id]) return;
     view = id;
     setMenu(false);
     refresh();
-    if (showHero) {
+    if (goToTop) {
       window.scrollTo(0, 0);
       return;
     }
@@ -1265,17 +1238,17 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
   byId('role-btn').onclick=chooseRole;
   function startBooking() { if(engine.canWrite(role))window.SalonForms.create(); }
   byId('book-new').onclick=startBooking;
-  byId('hero-book').onclick=startBooking;
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return; const a=b.dataset;
     if(a.go)changeView(a.go,b.classList.contains('brand'));
+    else if(a.ledgerStatus){ledgerFilter=a.ledgerStatus;ledgerQuery='';changeView('list');}
     else if(a.detail)window.SalonForms.detail(a.detail);
     else if(a.shift){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(a.shift));day=d.toISOString().slice(0,10);refresh();}
     else if('roles' in a)chooseRole();
     else if(a.role){role=a.role;byId('workspace-dialog').close();refresh();toast('เปลี่ยนบทบาทเป็น'+roles[role][1]);}
     else if('close' in a && b.closest('#workspace-dialog'))byId('workspace-dialog').close();
     else if('reset' in a && role==='admin')dialog('คืนค่าตารางบนอุปกรณ์นี้หรือไม่','<p>รายการจองที่เพิ่มหรือแก้ไขในตารางนี้จะถูกแทนที่ด้วยตารางตั้งต้น</p><button class="ghost" data-close>เก็บตารางปัจจุบัน</button> <button class="cta" data-confirm-reset>ยืนยันคืนค่า</button>');
-    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;view='schedule';ledgerFilter='all';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
+    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;view='schedule';ledgerFilter='all';ledgerQuery='';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
     else if(Object.hasOwn(services,a.bookService) && engine.canWrite(role))window.SalonForms.create({serviceIds:[a.bookService]});
   });
   document.addEventListener('change',e=>{
@@ -1287,9 +1260,14 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
   });
   document.addEventListener('input',e=>{
     if(e.target.id!=='ledger-search')return;
-    const needle=e.target.value.trim().toLocaleLowerCase('th');const rows=[...document.querySelectorAll('#ledger-rows tbody tr')];
-    rows.forEach(tr=>tr.hidden=!tr.textContent.toLocaleLowerCase('th').includes(needle));byId('search-empty').hidden=!rows.length||rows.some(tr=>!tr.hidden);
+    ledgerQuery=e.target.value;
+    applyLedgerQuery();
   });
+  function applyLedgerQuery() {
+    const needle=ledgerQuery.trim().toLocaleLowerCase('th');
+    const rows=[...document.querySelectorAll('#ledger-rows tbody tr')];
+    rows.forEach(tr=>tr.hidden=!tr.textContent.toLocaleLowerCase('th').includes(needle));byId('search-empty').hidden=!rows.length||rows.some(tr=>!tr.hidden);
+  }
   refresh();
 })();
 </script>
@@ -1634,118 +1612,128 @@ body{background:white;font:400 16px/1.6 var(--ui);font-feature-settings:"ss01" 1
   window.SalonForms = { create, detail, edit };
 })();
 </script>
-  <script>(function () {
+  <script>(() => {
   'use strict';
   const engine = window.SalonDemo;
-  const cards = [...document.querySelectorAll('[data-service-card]')];
-  function describeCards() {
-    const allowBooking = engine.canWrite(window.SalonUI.role);
-    cards.forEach(card => {
-      const service = engine.services.find(item => item.id === card.dataset.serviceCard);
-      card.querySelector('[data-svc-name]').textContent = service.name;
-      card.querySelector('[data-svc-duration]').textContent = service.minutes + ' นาที';
-      const action = allowBooking ? 'รับจอง' : 'ดูลำดับช่างสำหรับ';
-      card.setAttribute('aria-label', action + service.name + ' ' + service.minutes + ' นาที');
-      card.title = action + service.name;
-    });
-  }
-  cards.forEach(card => {
-    card.addEventListener('click', () => {
-      const ui = window.SalonUI;
-      const id = card.dataset.serviceCard;
-      if (engine.canWrite(ui.role)) {
-        window.SalonForms.create({ serviceIds: [id], branchId: ui.branchId, date: ui.date });
-        return;
-      }
-      document.querySelector('#navigation [data-go="rotation"]').click();
-      const select = document.getElementById('rotation-service');
-      select.value = id;
-      select.dispatchEvent(new Event('change', {bubbles:true}));
-    });
-  });
+  const ui = window.SalonUI;
   const content = document.getElementById('content');
-  function renderWorkBoard() {
-    const ui = SalonUI;
-    const schedule = content.querySelector('.panel[aria-label="ตารางประจำวัน"]');
-    const daily = schedule.nextElementSibling;
-    const board = document.createElement('section');
-    board.className = 'wf-board';
-    board.setAttribute('aria-label','คิวแยกตามบริการแรกของนัด');
-    const rows = engine.calendar(ui.state,ui.branchId,ui.date);
+  const filters = document.getElementById('wf-service-filters');
+  const people = Object.fromEntries(engine.staff.map(person => [person.id, person.name]));
+  const services = Object.fromEntries(engine.services.map(service => [service.id, service.name]));
+  let selected = 'all';
+  let pane = 'board';
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function ticket(booking) {
+    const card = element('button', 'wf-ticket');
+    card.type = 'button';
+    card.dataset.detail = booking.id;
+    const top = element('span', 'wf-ticket-top');
+    top.append(element('time', '', booking.start + '–' + booking.end));
+    if (booking.status === 'forced') top.append(element('small', 'wf-forced', 'บังคับลงคิว'));
+    card.append(top, element('strong', '', booking.customer));
+    if (booking.serviceIds.length > 1) {
+      card.append(element('small', '', booking.serviceIds.map(id => services[id]).join(' + ')));
+    }
+    const team = [people[booking.stylistId], people[booking.internId]].filter(Boolean).join(' / ');
+    card.append(element('small', '', team));
+    return card;
+  }
+
+  function drawBoard() {
+    const board = content.querySelector('.wf-board');
+    if (!board) return;
+    const rows = engine.calendar(ui.state, ui.branchId, ui.date);
+    const showAll = selected === 'all';
+    board.replaceChildren();
+    board.classList.toggle('wf-filtered', !showAll);
+    board.setAttribute('aria-label', showAll ? 'คิวแยกตามบริการแรกของนัด' : 'คิวที่มีบริการ' + services[selected]);
+    filters.querySelector('[data-service-all]').setAttribute('aria-pressed', String(showAll));
     for (const service of engine.services) {
-      const stack = document.createElement('section');
-      stack.className = 'wf-stack';
+      const option = filters.querySelector('[data-service-card="' + service.id + '"]');
+      const matching = rows.filter(row => row.serviceIds.includes(service.id));
+      option.querySelector('[data-svc-duration]').textContent = matching.length + ' นัด';
+      option.setAttribute('aria-pressed', String(selected === service.id));
+      if (!showAll && selected !== service.id) continue;
+      const records = showAll ? rows.filter(row => row.serviceIds[0] === service.id) : matching;
+      const stack = element('section', 'wf-stack');
       stack.dataset.category = service.id;
-      const bookings = rows.filter(b => b.serviceIds[0] === service.id);
-      const heading = document.createElement('h3');
-      const total = document.createElement('span');
-      total.textContent = bookings.length + ' นัด';
-      heading.append(service.name, total);
-      stack.append(heading);
-      for (const b of bookings) {
-        const card = document.createElement('button');
-        card.className = 'wf-ticket';
-        card.dataset.detail = b.id;
-        const time = document.createElement('time');
-        time.textContent = b.start + '–' + b.end;
-        const person = document.createElement('strong');
-        person.textContent = b.customer;
-        const teams = document.createElement('small');
-        teams.textContent = [b.stylistId,b.internId].filter(Boolean).map(id => engine.staff.find(p => p.id===id)?.name).filter(Boolean).join(' / ');
-        card.append(time,person,teams);
-        if (b.status === 'forced') {
-          const mark = document.createElement('small');
-          mark.textContent = 'บังคับลงคิว';
-          mark.className = 'wf-forced';
-          card.append(mark);
-        }
-        stack.append(card);
-      }
-      if (!bookings.length) {
-        const empty = document.createElement('p');
-        empty.textContent = 'ยังไม่มีนัด';
-        stack.append(empty);
-      }
+      const head = element('h3', '', service.name);
+      head.append(element('span', '', String(records.length)));
+      stack.append(head);
+      for (const record of records) stack.append(ticket(record));
+      if (!records.length) stack.append(element('p', '', 'ยังไม่มีนัด'));
       board.append(stack);
     }
-    const body = document.createElement('div');
-    body.className = 'wf-board-body';
-    const tools = document.createElement('aside');
-    tools.className = 'wf-board-tools';
-    const h = document.createElement('h2');
-    h.textContent = 'คิวแยกตามบริการ';
-    tools.append(h,schedule.querySelector('.date-controls'),content.querySelector('.stats'));
-    body.append(tools,board);
-    schedule.before(body);
-    const ledger = document.createElement('details');
-    const label = document.createElement('summary');
-    label.textContent = 'นัดทั้งหมดเรียงตามเวลา';
-    ledger.append(label);
-    ledger.className = 'wf-ledger-detail';
+  }
+
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    selected = button.dataset.serviceCard || 'all';
+    drawBoard();
+  });
+
+  function renderSchedule() {
+    const timetable = content.querySelector('.panel[aria-label="ตารางประจำวัน"]');
+    const daily = timetable.nextElementSibling;
+    const stats = content.querySelector('.stats');
+    const surface = element('div', 'wf-work-area');
+    const toolbar = element('div', 'wf-board-tools');
+    const meter = element('div', 'wf-view-pick');
+    meter.setAttribute('role', 'group');
+    meter.setAttribute('aria-label', 'มุมมองตารางนัดหมาย');
+    const board = element('div', 'wf-board');
+    const body = element('div', 'wf-board-body');
+    timetable.before(surface);
+    body.append(filters, board);
+    filters.hidden = false;
+    surface.append(toolbar, body, timetable);
+    toolbar.append(timetable.querySelector('.date-controls'), meter, stats);
+    const displayPane = () => {
+      body.hidden = pane !== 'board';
+      for (const button of meter.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.wfPane === pane));
+      }
+    };
+    for (const [key, label] of [['board', 'กระดานและตาราง'], ['team', 'เฉพาะตารางทีม']]) {
+      const button = element('button', '', label);
+      button.type = 'button';
+      button.dataset.wfPane = key;
+      button.addEventListener('click', () => { pane = key; displayPane(); });
+      meter.append(button);
+    }
+    const ledger = element('details', 'wf-ledger-detail');
+    ledger.append(element('summary', '', 'นัดทั้งหมดเรียงตามเวลา'));
     daily.before(ledger);
     ledger.append(daily);
+    drawBoard();
+    displayPane();
   }
+
   function renderWorkspace() {
-    describeCards();
-    if (SalonUI.view === 'schedule') renderWorkBoard();
-    if (SalonUI.view === 'list') {
+    if (ui.view === 'schedule') renderSchedule();
+    if (ui.view === 'list') {
       const panel = content.querySelector('.panel');
-      const side = document.createElement('aside');
-      side.className = 'wf-ledger-tools';
-      side.append(panel.querySelector('.panel-head'),panel.querySelector('.fieldrow'));
+      const side = element('aside', 'wf-ledger-tools');
+      side.append(panel.querySelector('.panel-head'), panel.querySelector('.fieldrow'));
       panel.prepend(side);
     }
-    if (SalonUI.view === 'rotation') {
-      const select = content.querySelector('#rotation-service');
-      const rail = document.createElement('section');
-      rail.className = 'wf-roster-tools';
-      const chooser = select.closest('.panel');
+    if (ui.view === 'rotation') {
+      const rail = element('section', 'wf-roster-tools');
+      const chooser = content.querySelector('#rotation-service').closest('.panel');
       chooser.before(rail);
-      rail.append(chooser,content.querySelector('.annotation'));
+      rail.append(chooser, content.querySelector('.annotation'));
     }
   }
   renderWorkspace();
-  document.addEventListener('salon:view',renderWorkspace);
+  document.addEventListener('salon:view', renderWorkspace);
 })();
 </script>
 </body>

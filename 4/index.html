@@ -269,6 +269,7 @@ button:active:not(:disabled),.hero-link:active{transform:scale(.95)}
 .heading p{margin:4px 0 0;color:var(--muted);font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-radius:18px;margin-bottom:20px;border:1px solid var(--line)}
 .stat{position:relative;display:flex;align-items:center;gap:12px;padding:17px clamp(13px,2.6vw,40px);min-height:78px}
+.stats>button:hover .label,.stats>button:focus-visible .label{text-decoration:underline;text-underline-offset:3px}
 .stat+.stat:before{content:"";position:absolute;left:0;top:20%;height:60%;border-left:1px solid var(--line)}
 .stat-icon{color:#63636b}
 .stat-icon .ico{width:23px;height:23px;stroke-width:1.5}
@@ -314,6 +315,7 @@ button:active:not(:disabled),.hero-link:active{transform:scale(.95)}
 .lane{position:relative;min-height:calc(var(--levels)*39px + 10px);background-size:calc(50% / var(--hours)) 100%;background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px)}
 .appt{position:absolute;left:calc(var(--offset) + 2px);width:calc(var(--length) - 4px);top:calc(5px + var(--level)*39px);height:37px;overflow:hidden;text-align:left;background:var(--tint);border-left:3px solid var(--edge);border-radius:5px;padding:2px 5px;color:var(--deep);line-height:1.15}
 .appt:hover{outline:1px solid var(--edge)}
+.slot-tip{position:fixed;z-index:30;max-width:min(350px,calc(100vw - 12px));padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 3px 12px #0003;font:600 13px/1.5 var(--ui)}
 .appt time,.appt strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appt time{font:600 10px/1.25 var(--ui);font-variant-numeric:tabular-nums}
 .appt strong{font-size:12px;font-weight:600;margin-top:2px}
@@ -758,6 +760,76 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   .lv[data-lv-view=guide] .guidecard h2 {margin-bottom:4px}
   .lv[data-lv-view=guide] .guidecard button {margin-top:6px}
 }
+/* Front desk modules share one header. Daily work precedes the service shortcuts. */
+.lv #main.lv-book-layout {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,26%);grid-template-areas:"heading heading" "leaf index";
+  gap:12px clamp(18px,2.4vw,34px);align-items:start;margin-block:20px 38px;
+}
+.lv .lv-module-heading {grid-area:heading;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.lv .lv-module-heading h1 {font:600 clamp(27px,2.5vw,37px)/1.24 var(--display);letter-spacing:-.025em;margin:0}
+.lv .lv-module-heading p {margin:3px 0 0;font-size:13px;color:var(--muted)}
+.lv .lv-index {grid-area:index;margin:0;padding:0 0 0 16px;border:0;border-left:1px solid var(--line);min-width:0}
+.lv .lv-leaf {grid-area:leaf;margin:0;padding:0}
+.lv .lv-desk-tools {border:0;padding:0}
+.lv .lv-desk-tools > summary {padding:8px 0;cursor:pointer;color:var(--ink);font-weight:600;font-size:15px}
+.lv .lv-search {margin:8px 0 10px}
+.lv .lv-service-desk {margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.lv .lv-service-desk h2 {font-size:14px;margin:0 0 4px}
+.lv-quick-list {display:grid;gap:3px}
+.lv-quick-list button {min-height:42px;width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:7px;padding:3px;text-align:left;border-radius:5px}
+.lv-quick-list img {width:38px;height:35px;object-fit:cover;border-radius:4px}
+.lv-quick-list strong {font:550 14px/1.4 var(--ui)}
+.lv-quick-list small {font-size:12px;color:var(--muted);white-space:nowrap}
+.lv-quick-list button:hover:not(:disabled) {background:#eee9dd}
+.lv-quick-list button:disabled {cursor:default}
+.lv .lv-leaf .stats {margin:0 0 10px;padding:0;border:0}
+.lv .lv-leaf .stat {min-height:45px;padding:3px 15px}
+.lv .lv-leaf .stat:first-child {padding-left:0}
+.lv .lv-leaf .stat strong {font-size:24px}
+.lv .lv-day-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 12px;border-block:1px solid var(--line);background:#f3eee1}
+.lv .lv-day-tools .date-controls {justify-content:flex-start}
+.lv-jump {min-height:41px;display:inline-flex;align-items:center;padding:4px 8px;color:#51452e;font-size:13px;text-underline-offset:3px}
+.lv .lv-daybook .panel-head {padding-block:9px}
+.lv .lv-daybook {border-color:#d2c9b5;margin-bottom:14px}
+.lv .lv-entry:hover {background:#eee7d8}
+.lv[data-lv-view=list] .lv-index,.lv[data-lv-view=rotation] .lv-index,.lv[data-lv-view=guide] .lv-index {position:sticky;top:88px}
+.lv #role-btn #role-name {display:inline}
+@media(max-width:760px){
+  .lv #main.lv-book-layout {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "index" "leaf";gap:8px;margin-block:12px 30px}
+  .lv .lv-index {position:static!important;margin:0;padding:0;border:0}
+  .lv .lv-module-heading {padding-bottom:8px}
+  .lv .lv-module-heading h1 {font-size:26px}
+  .lv .lv-module-heading p {font-size:12px}
+  .lv .lv-module-heading .cta {white-space:nowrap}
+  .lv .lv-desk-tools {border:1px solid var(--line);border-radius:7px;padding:0 10px;background:#f4f0e5}
+  .lv .lv-desk-tools > summary {min-height:40px;font-size:14px;line-height:24px}
+  .lv .lv-desk-tools[open] {padding-bottom:8px}
+  .lv .lv-service-desk {margin:6px 0 0;padding:6px 0 0}
+  .lv .lv-search {margin:4px 0 6px}
+  .lv .lv-quick-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+  .lv .lv-quick-list button {grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;gap:0 5px}
+  .lv .lv-quick-list img {width:30px;height:36px;grid-row:span 2}
+  .lv .lv-quick-list strong {font-size:13px}
+  .lv .lv-quick-list small {font-size:11px}
+  .lv .lv-leaf .stat {min-height:41px}
+  .lv .lv-leaf .stats {margin-bottom:7px}
+  .lv .lv-day-tools {padding:1px 6px}
+  .lv .lv-entry {padding:8px 0}
+  .lv .lv-index-title {font-size:19px}
+}
+@media(max-width:475px){
+  .lv .global-inner {height:auto;min-height:54px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px}
+  .lv #navigation {top:100%}
+  .lv .brand {font-size:15px;gap:4px}
+  .lv .brand .lv-bookmark {width:17px;height:22px}
+  .lv .top-right {gap:3px}
+  .lv .actor {font-size:12px;gap:2px}
+  .lv .actor #role-mark {display:none}
+  .lv .branch-control > span:first-child {display:none}
+  .lv .branch-control select {max-width:90px}
+  .lv .menu-toggle {width:38px}
+  .lv .lv-module-heading .cta {padding-inline:11px}
+}
 </style>
 </head>
 <body class="lv">
@@ -778,33 +850,31 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     </div>
   </header>
   <main id="main" tabindex="-1" class="lv-book-layout wrap">
-    <aside class="lv-index" aria-label="สารบัญและเครื่องมือของสาขา">
-    <div id="hero">
-      <section class="lv-desk">
-        <p class="lv-date" id="lv-date"></p>
-        <h1 id="hero-title">สมุดนัดร้านผม</h1>
+    <section class="heading lv-module-heading">
+      <div><h1 id="page-title">สมุดนัดประจำวัน</h1><p id="sub-title"></p></div>
+      <button class="cta" id="book-new" type="button"><span data-icon="plus"></span>รับจองคิว</button>
+    </section>
+    <aside class="lv-index" aria-label="เครื่องมือของสาขา">
+      <details class="lv-desk-tools" open>
+        <summary>ค้นหานัดและจองตามบริการ</summary>
         <form id="lv-search" class="lv-search" role="search" aria-label="ค้นหานัดในสาขาและวันที่เลือก">
           <label for="lv-query">ค้นหานัดของสาขา</label>
           <div class="lv-field"><input id="lv-query" type="search" maxlength="120" placeholder="ชื่อลูกค้า เวลา หรือบริการ"><button type="submit" aria-label="ค้นหานัด"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 4.4 4.4"/></svg></button></div>
         </form>
-        <div class="lv-actions"><button class="cta" id="hero-book" type="button"><span data-icon="plus"></span>สร้างนัดหมาย</button><a href="#lv-timeline">ดูเวลาช่าง <span aria-hidden="true">↓</span></a></div>
-      </section>
-      <section class="lv-service-desk" aria-labelledby="lv-services">
-        <h2 id="lv-services">จองตามบริการ</h2>
-        <div class="lv-samples">
-          <button type="button" class="lv-cut" data-book-service="cut"><img src="../assets/4/cut.webp" alt="" width="360" height="280" fetchpriority="high"><span class="lv-caption"><span><strong>ตัดและจัดทรง</strong><small>60 นาที</small></span><i aria-hidden="true">↗</i></span></button>
-          <div class="lv-service-list">
-            <button type="button" data-book-service="color"><img src="../assets/4/color.webp" alt="" width="112" height="88"><span><strong>ทำสีผม</strong><small>120 นาที</small></span><i aria-hidden="true">↗</i></button>
-            <button type="button" data-book-service="wash"><img src="../assets/4/wash.webp" alt="" width="112" height="88"><span><strong>สระและไดร์</strong><small>45 นาที</small></span><i aria-hidden="true">↗</i></button>
-            <button type="button" data-book-service="perm"><img src="../assets/4/perm.webp" alt="" width="112" height="88"><span><strong>ดัดผม</strong><small>120 นาที</small></span><i aria-hidden="true">↗</i></button>
+        <section class="lv-service-desk" aria-labelledby="lv-services">
+          <h2 id="lv-services">จองตามบริการ</h2>
+          <div class="lv-quick-list">
+            <button type="button" data-book-service="cut"><img src="../assets/4/cut.webp" alt=""><strong>ตัดและจัดทรง</strong><small>60 นาที</small></button>
+            <button type="button" data-book-service="color"><img src="../assets/4/color.webp" alt=""><strong>ทำสีผม</strong><small>120 นาที</small></button>
+            <button type="button" data-book-service="wash"><img src="../assets/4/wash.webp" alt=""><strong>สระและไดร์</strong><small>45 นาที</small></button>
+            <button type="button" data-book-service="perm"><img src="../assets/4/perm.webp" alt=""><strong>ดัดผม</strong><small>120 นาที</small></button>
           </div>
-        </div>
-      </section>
-    </div><div id="lv-context"></div>
+        </section>
+      </details>
+      <div id="lv-context"></div>
     </aside>
-    <div class="workspace lv-leaf">
-    <section class="heading"><div><h2 id="page-title">ตารางนัดหมาย</h2><p id="sub-title"></p></div><button class="cta" id="book-new" type="button"><span data-icon="plus"></span>รับจองคิว</button></section><div id="content"></div>
-  </div></main>
+    <section class="workspace lv-leaf" aria-labelledby="page-title"><div id="content"></div></section>
+  </main>
   <dialog id="salon-form-dialog"></dialog><dialog id="workspace-dialog" class="workspace-dialog"></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript>เปิด JavaScript เพื่อใช้งานสมุดนัด</noscript>
@@ -1150,7 +1220,17 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     return engine.createState(openingDay);
   }
   state=loadState();
-  let branch='central', day=openingDay, role='admin', view='schedule', ledgerFilter='all', rotationService='color';
+  const workspaceKey=key+'.workspace';
+  const ledgerChoices=[['all','นัดทั้งหมด'],['active','นัดที่ใช้งาน'],['confirmed','จองสำเร็จ'],['forced','บังคับลงคิว'],['cancelled','ยกเลิกแล้ว'],['rejected','จองไม่สำเร็จ']];
+  let saved={};
+  try { saved=JSON.parse(sessionStorage.getItem(workspaceKey)) || {}; } catch { /* Use the initial workspace. */ }
+  let branch=engine.branches.some(item=>item.id===saved.branch)?saved.branch:'central';
+  let day=/^\d{4}-\d{2}-\d{2}$/.test(saved.day)&&Number.isFinite(Date.parse(saved.day))?saved.day:openingDay;
+  let role=Object.hasOwn(roles,saved.role)?saved.role:'admin';
+  let view=Object.hasOwn(views,saved.view)?saved.view:'schedule';
+  let ledgerFilter=ledgerChoices.some(([id])=>id===saved.ledgerFilter)?saved.ledgerFilter:'all';
+  let rotationService=Object.hasOwn(services,saved.rotationService)?saved.rotationService:'color';
+  let ledgerQuery='';
   let toastTimer;
   const persist=()=>{try {localStorage.setItem(key,JSON.stringify(state));} catch {storageProblem=true;}};
   function toast(text) {const box=byId('toast');box.textContent=text;box.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>box.classList.remove('show'),3200);}
@@ -1171,7 +1251,8 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   }
   function stats(rows) {
     const forced=rows.filter(r=>r.status==='forced').length;
-    return '<div class="stats">'+[['calendar','นัดทั้งหมด',rows.length],['people','นัดปกติ',rows.length-forced],['alert','บังคับลง',forced]].map(([icon,label,n])=>'<div class="stat"><div class="stat-icon">'+ico(icon)+'</div><div><span class="label">'+label+'</span><strong>'+n+'</strong></div></div>').join('')+'</div>';
+    const counts=[['active','calendar','นัดที่ใช้งาน',rows.length],['confirmed','people','นัดปกติ',rows.length-forced],['forced','alert','บังคับลง',forced]];
+    return '<div class="stats">'+counts.map(([status,icon,label,n])=>'<button type="button" class="stat" data-ledger-status="'+status+'" aria-label="เปิดรายการ'+label+' '+n+' นัด"><div class="stat-icon">'+ico(icon)+'</div><div><span class="label">'+label+'</span><strong>'+n+'</strong></div></button>').join('')+'</div>';
   }
   function lane(person, i, rows) {
     const {start,end}=engine.businessHours;
@@ -1184,7 +1265,7 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
       const offset=(from-start)*100/duration;
       const length=(Math.min(s.endMin,end)-from)*100/duration;
       const title=b.customer+' · '+s.label+' · '+s.start+'–'+s.end+(b.status==='forced'?' · บังคับลงคิว':'');
-      return '<button class="appt '+esc(s.serviceId)+(b.status==='forced'?' forced':'')+'" data-detail="'+esc(b.id)+'" aria-label="'+esc(title)+'" title="'+esc(title)+'" style="--offset:'+offset+'%;--length:'+length+'%;--level:'+level+'"><time>'+esc(s.start)+'–'+esc(s.end)+'</time><strong>'+esc(b.customer)+' · '+esc(shortService[s.serviceId])+(b.status==='forced'?' · บังคับลง':'')+'</strong></button>';
+      return '<button class="appt '+esc(s.serviceId)+(b.status==='forced'?' forced':'')+'" data-detail="'+esc(b.id)+'" aria-label="'+esc(title)+'" style="--offset:'+offset+'%;--length:'+length+'%;--level:'+level+'"><time>'+esc(s.start)+'–'+esc(s.end)+'</time><strong>'+esc(b.customer)+' · '+esc(shortService[s.serviceId])+(b.status==='forced'?' · บังคับลง':'')+'</strong></button>';
     }).join('');
     return '<div class="staff-row" style="--levels:'+Math.max(1,tracks.length)+'"><div class="who">'+avatar(person,i)+'<div><strong>'+esc(person.name)+'</strong><small>'+(person.role==='intern'?'ผู้ช่วย · Intern':'ช่างทำผม')+'</small></div></div><div class="lane">'+chips+'</div></div>';
   }
@@ -1206,10 +1287,9 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   function ledgerView() {
     const records=state.bookings.filter(b=>b.branchId===branch && b.date===day).sort((a,b)=>a.start.localeCompare(b.start));
     const rejected=state.attempts.filter(a=>a.status==='rejected' && a.branchId===branch && a.date===day).slice().reverse();
-    const choices=[['all','นัดทั้งหมด'],['confirmed','จองสำเร็จ'],['forced','บังคับลงคิว'],['cancelled','ยกเลิกแล้ว'],['rejected','จองไม่สำเร็จ']];
-    const filter='<label>สถานะ <select id="ledger-filter">'+choices.map(([value,text])=>'<option value="'+value+'"'+(value===ledgerFilter?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
-    const rows=ledgerFilter==='rejected' ? (rejected.length?'<div class="ledger-scroll"><table class="ledger"><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>เหตุผล</th><th>สถานะ</th></tr></thead><tbody>'+rejected.map(a=>'<tr><td>'+esc(a.start)+'</td><td>'+'<button class="table-link" data-detail="'+esc(a.id)+'">'+esc(a.customer)+'</button></td><td>'+esc(serviceNames(a.serviceIds))+'</td><td>'+esc(a.reasons.join(' · '))+'</td><td>'+pill('rejected')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีคำขอจองที่ไม่สำเร็จ</div>'):rowTable(records.filter(b=>ledgerFilter==='all'||b.status===ledgerFilter));
-    return '<section class="panel"><div class="panel-head"><h2>รายการของสาขา</h2>'+dateControls()+'</div><div class="fieldrow">'+filter+'<label>ค้นหา <input id="ledger-search" type="search" placeholder="ชื่อ เวลา หรือบริการ"></label></div><div id="ledger-rows">'+rows+'</div><div id="search-empty" hidden class="empty">ไม่พบรายการที่ค้นหา</div></section>';
+    const filter='<label>สถานะ <select id="ledger-filter">'+ledgerChoices.map(([value,text])=>'<option value="'+value+'"'+(value===ledgerFilter?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';
+    const rows=ledgerFilter==='rejected' ? (rejected.length?'<div class="ledger-scroll"><table class="ledger"><thead><tr><th>เวลา</th><th>ลูกค้า</th><th>บริการ</th><th>เหตุผล</th><th>สถานะ</th></tr></thead><tbody>'+rejected.map(a=>'<tr><td>'+esc(a.start)+'</td><td>'+'<button class="table-link" data-detail="'+esc(a.id)+'">'+esc(a.customer)+'</button></td><td>'+esc(serviceNames(a.serviceIds))+'</td><td>'+esc(a.reasons.join(' · '))+'</td><td>'+pill('rejected')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีคำขอจองที่ไม่สำเร็จ</div>'):rowTable(records.filter(b=>ledgerFilter==='all'||(ledgerFilter==='active' && b.status!=='cancelled')||b.status===ledgerFilter));
+    return '<section class="panel"><div class="panel-head"><h2>รายการของสาขา</h2>'+dateControls()+'</div><div class="fieldrow">'+filter+'<label>ค้นหา <input id="ledger-search" type="search" value="'+esc(ledgerQuery)+'" placeholder="ชื่อ เวลา หรือบริการ"></label></div><div id="ledger-rows">'+rows+'</div><div id="search-empty" hidden class="empty">ไม่พบรายการที่ค้นหา</div></section>';
   }
   function rotationView() {
     const selector='<label>บริการ <select id="rotation-service">'+engine.services.map(s=>'<option value="'+s.id+'"'+(s.id===rotationService?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></label>';
@@ -1227,16 +1307,52 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   function refresh() {
     const branchName=engine.branches.find(b=>b.id===branch).name;
     byId('navigation').innerHTML=Object.entries(views).map(([id,[name,icon]])=>'<button class="nav-item '+(id===view?'active':'')+'" data-go="'+id+'"'+(id===view?' aria-current="page"':'')+'>'+ico(icon)+name+'</button>').join('');
-    byId('hero').hidden=view!=='schedule';byId('hero-book').hidden=!engine.canWrite(role);byId('page-title').setAttribute('aria-level',view==='schedule'?'2':'1');byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
+    byId('page-title').textContent=views[view][0];byId('sub-title').textContent=view==='rotation'?branchName+' · ลำดับตามหมวดบริการ':view==='guide'?branchName:dateText(day);
     byId('role-mark').textContent=roles[role][0];byId('role-name').textContent=roles[role][1];byId('role-btn').title='บทบาทปัจจุบัน '+roles[role][1]+' · เปลี่ยนบทบาท';byId('branch').value=branch;
     byId('book-new').hidden=!engine.canWrite(role)||view==='guide';
     byId('content').innerHTML=(storageProblem?'<p class="offline-note">เบราว์เซอร์นี้เก็บรายการได้จนกว่าจะปิดหน้า</p>':'')+({schedule:dayView,list:ledgerView,rotation:rotationView,guide:guideView}[view])();
     document.querySelectorAll('button[data-book-service]').forEach(button => { button.disabled = !engine.canWrite(role); });
     document.body.dataset.view = view;
+    try { sessionStorage.setItem(workspaceKey,JSON.stringify({branch,day,role,view,ledgerFilter,rotationService})); } catch { /* The active workspace remains available in memory. */ }
     document.dispatchEvent(new CustomEvent('salon:view', {detail:{view, branchId:branch, date:day, role}}));
+    if(view==='list') applyLedgerQuery();
   }
   const menuToggle = byId('menu-toggle');
   const navigation = byId('navigation');
+  const slotTip=document.createElement('div');
+  slotTip.className='slot-tip';
+  slotTip.hidden=true;
+  slotTip.setAttribute('aria-hidden','true');
+  document.body.append(slotTip);
+  let tipTimer;
+  function hideTip(){clearTimeout(tipTimer);slotTip.hidden=true;}
+  function inspectSlot(event){
+    const chip=event.target.closest('.schedule .appt');
+    if(!chip || event.pointerType==='touch')return;
+    if(![...chip.children].some(label=>label.scrollWidth>label.clientWidth+1))return hideTip();
+    clearTimeout(tipTimer);
+    slotTip.textContent=chip.getAttribute('aria-label');
+    slotTip.hidden=false;
+    const rect=chip.getBoundingClientRect();
+    const left=Math.min(Math.max(6,rect.left),window.innerWidth-slotTip.offsetWidth-6);
+    slotTip.style.left=left+'px';
+    slotTip.style.top=(rect.top>slotTip.offsetHeight+8?rect.top-slotTip.offsetHeight-5:rect.bottom+5)+'px';
+  }
+  function leaveSlot(event){
+    if(event.target.closest('.appt,.slot-tip')&&!event.relatedTarget?.closest?.('.appt,.slot-tip')) {
+      clearTimeout(tipTimer);
+      tipTimer=setTimeout(hideTip,180);
+    }
+  }
+  document.addEventListener('pointerover',inspectSlot);
+  document.addEventListener('focusin',inspectSlot);
+  document.addEventListener('pointerout',leaveSlot);
+  document.addEventListener('focusout',leaveSlot);
+  slotTip.addEventListener('pointerenter',()=>clearTimeout(tipTimer));
+  document.addEventListener('click',hideTip);
+  document.addEventListener('scroll',hideTip,true);
+  document.addEventListener('salon:view',hideTip);
+  window.addEventListener('resize',hideTip);
   const compactNav = window.matchMedia('(max-width:833px)');
   function setMenu(open, restoreFocus = false) {
     menuToggle.setAttribute('aria-expanded', String(open));
@@ -1250,23 +1366,24 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     if (open) navigation.querySelector('button[aria-current]')?.focus();
   });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hideTip();
     if (e.key === 'Escape' && navigation.classList.contains('open')) {
       setMenu(false, true);
     }
   });
   document.addEventListener('focusin', e => {
-    if (navigation.classList.contains('open') && !e.target.closest('.global')) setMenu(false);
+    if (navigation.classList.contains('open') && !navigation.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   document.addEventListener('click', e => {
-    if (navigation.classList.contains('open') && !e.target.closest('.global')) setMenu(false);
+    if (navigation.classList.contains('open') && !navigation.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   compactNav.addEventListener('change', () => setMenu(false));
-  function changeView(id, showHero = false) {
+  function changeView(id, goToTop = false) {
     if (!views[id]) return;
     view = id;
     setMenu(false);
     refresh();
-    if (showHero) {
+    if (goToTop) {
       window.scrollTo(0, 0);
       return;
     }
@@ -1282,17 +1399,17 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   byId('role-btn').onclick=chooseRole;
   function startBooking() { if(engine.canWrite(role))window.SalonForms.create(); }
   byId('book-new').onclick=startBooking;
-  byId('hero-book').onclick=startBooking;
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return; const a=b.dataset;
     if(a.go)changeView(a.go,b.classList.contains('brand'));
+    else if(a.ledgerStatus){ledgerFilter=a.ledgerStatus;ledgerQuery='';changeView('list');}
     else if(a.detail)window.SalonForms.detail(a.detail);
     else if(a.shift){const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(a.shift));day=d.toISOString().slice(0,10);refresh();}
     else if('roles' in a)chooseRole();
     else if(a.role){role=a.role;byId('workspace-dialog').close();refresh();toast('เปลี่ยนบทบาทเป็น'+roles[role][1]);}
     else if('close' in a && b.closest('#workspace-dialog'))byId('workspace-dialog').close();
     else if('reset' in a && role==='admin')dialog('คืนค่าตารางบนอุปกรณ์นี้หรือไม่','<p>รายการจองที่เพิ่มหรือแก้ไขในตารางนี้จะถูกแทนที่ด้วยตารางตั้งต้น</p><button class="ghost" data-close>เก็บตารางปัจจุบัน</button> <button class="cta" data-confirm-reset>ยืนยันคืนค่า</button>');
-    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;view='schedule';ledgerFilter='all';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
+    else if('confirmReset' in a && role==='admin'){state=engine.createState(openingDay);branch='central';day=openingDay;view='schedule';ledgerFilter='all';ledgerQuery='';rotationService='color';persist();byId('workspace-dialog').close();refresh();toast('คืนค่าตารางแล้ว');}
     else if(Object.hasOwn(services,a.bookService) && engine.canWrite(role))window.SalonForms.create({serviceIds:[a.bookService]});
   });
   document.addEventListener('change',e=>{
@@ -1304,9 +1421,14 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   });
   document.addEventListener('input',e=>{
     if(e.target.id!=='ledger-search')return;
-    const needle=e.target.value.trim().toLocaleLowerCase('th');const rows=[...document.querySelectorAll('#ledger-rows tbody tr')];
-    rows.forEach(tr=>tr.hidden=!tr.textContent.toLocaleLowerCase('th').includes(needle));byId('search-empty').hidden=!rows.length||rows.some(tr=>!tr.hidden);
+    ledgerQuery=e.target.value;
+    applyLedgerQuery();
   });
+  function applyLedgerQuery() {
+    const needle=ledgerQuery.trim().toLocaleLowerCase('th');
+    const rows=[...document.querySelectorAll('#ledger-rows tbody tr')];
+    rows.forEach(tr=>tr.hidden=!tr.textContent.toLocaleLowerCase('th').includes(needle));byId('search-empty').hidden=!rows.length||rows.some(tr=>!tr.hidden);
+  }
   refresh();
 })();
 </script>
@@ -1652,30 +1774,31 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
 })();
 </script>
   <script>(() => {
-  const date = document.getElementById('lv-date');
   const form = document.getElementById('lv-search');
   const queryInput = document.getElementById('lv-query');
-  const dateFormatter = new Intl.DateTimeFormat('th-TH', {
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Bangkok'
-  });
+  const toolsDrawer = document.querySelector('.lv-desk-tools');
+  const compactDesk = matchMedia('(max-width: 760px)');
+  toolsDrawer.open = !compactDesk.matches;
+  compactDesk.addEventListener('change', event => { toolsDrawer.open = !event.matches; });
   const serviceButtons = document.querySelectorAll('[data-book-service]');
   function updateDesk() {
     const ui = window.SalonUI;
     if (!ui) return;
-    date.textContent = dateFormatter.format(new Date(ui.date + 'T12:00:00+07:00'));
+    const writer = window.SalonDemo.canWrite(ui.role);
+    toolsDrawer.querySelector('summary').textContent = writer ? 'ค้นหานัดและจองตามบริการ' : 'ค้นหานัดและดูบริการ';
+    document.getElementById('lv-services').textContent = writer ? 'จองตามบริการ' : 'บริการของสาขา';
     for (const button of serviceButtons) {
       const service = window.SalonDemo.services.find(item => item.id === button.dataset.bookService);
       if (service) {
         button.querySelector('strong').textContent = service.name;
         button.querySelector('small').textContent = service.minutes + ' นาที';
       }
-      button.disabled = !window.SalonDemo.canWrite(ui.role);
+      button.disabled = !writer;
     }
   }
   const content = document.getElementById('content');
   const index = document.getElementById('lv-context');
-  const bookButton = document.getElementById('book-new');
-  const pageHeading = document.querySelector('.lv-leaf > .heading');
+  const pageHeading = document.querySelector('.lv-module-heading');
   let selectedTeam = 'stylist';
 
   function element(tag, className, text) {
@@ -1696,8 +1819,11 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     timeline.id = 'lv-timeline';
     timeline.querySelector('h2').textContent = 'เวลาทำงานของทีม';
     const dates = timeline.querySelector('.date-controls');
-    pageHeading.prepend(dates);
-    timeline.querySelector('.tools').prepend(bookButton);
+    const quickRow = element('div','lv-day-tools');
+    const jump = element('a','lv-jump','ดูเวลาช่าง');
+    jump.href = '#lv-timeline';
+    quickRow.append(dates, jump);
+    appointments.querySelector('.panel-head').after(quickRow);
     const header = appointments.querySelector('.panel-head');
     header.querySelector('h2').textContent = 'ลำดับนัดประจำวัน';
     const source = Array.from(appointments.querySelectorAll('tbody tr'));
@@ -1774,8 +1900,8 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
     if (!view) return;
     document.body.dataset.lvView = view;
     index.replaceChildren();
-    pageHeading.querySelector('.date-controls')?.remove();
-    pageHeading.append(bookButton);
+    toolsDrawer.hidden = view !== 'schedule';
+    if (view === 'schedule') pageHeading.querySelector('h1').textContent = 'สมุดนัดประจำวัน';
     updateDesk();
     switch (view) {
       case 'schedule': addDaybook(); break;
