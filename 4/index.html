@@ -762,9 +762,10 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
 }
 /* Front desk modules share one header. Daily work precedes the service shortcuts. */
 .lv #main.lv-book-layout {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,26%);grid-template-areas:"heading heading" "leaf index";
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(var(--lv-index-min,220px),26%);grid-template-areas:"heading heading" "leaf index";
   gap:12px clamp(18px,2.4vw,34px);align-items:start;margin-block:20px 38px;
 }
+.lv[data-lv-view=list] {--lv-index-min:264px}
 .lv .lv-module-heading {grid-area:heading;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
 .lv .lv-module-heading h1 {font:600 clamp(27px,2.5vw,37px)/1.24 var(--display);letter-spacing:-.025em;margin:0}
 .lv .lv-module-heading p {margin:3px 0 0;font-size:13px;color:var(--muted)}
@@ -776,8 +777,8 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
 .lv .lv-service-desk {margin:14px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
 .lv .lv-service-desk h2 {font-size:14px;margin:0 0 4px}
 .lv-quick-list {display:grid;gap:3px}
-.lv-quick-list button {min-height:42px;width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:7px;padding:3px;text-align:left;border-radius:5px}
-.lv-quick-list img {width:38px;height:35px;object-fit:cover;border-radius:4px}
+.lv-quick-list button {min-height:42px;width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:7px;padding:3px;text-align:left;border-radius:5px}
+.lv-quick-list img {display:block;width:100%;height:auto;object-fit:contain}
 .lv-quick-list strong {font:550 14px/1.4 var(--ui)}
 .lv-quick-list small {font-size:12px;color:var(--muted);white-space:nowrap}
 .lv-quick-list button:hover:not(:disabled) {background:#eee9dd}
@@ -807,8 +808,8 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
   .lv .lv-service-desk {margin:6px 0 0;padding:6px 0 0}
   .lv .lv-search {margin:4px 0 6px}
   .lv .lv-quick-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
-  .lv .lv-quick-list button {grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;gap:0 5px}
-  .lv .lv-quick-list img {width:30px;height:36px;grid-row:span 2}
+  .lv .lv-quick-list button {grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;gap:0 5px}
+  .lv .lv-quick-list img {grid-row:span 2}
   .lv .lv-quick-list strong {font-size:13px}
   .lv .lv-quick-list small {font-size:11px}
   .lv .lv-leaf .stat {min-height:41px}
@@ -864,10 +865,10 @@ footer{background:var(--paper);border-top:1px solid var(--line);color:var(--mute
         <section class="lv-service-desk" aria-labelledby="lv-services">
           <h2 id="lv-services">จองตามบริการ</h2>
           <div class="lv-quick-list">
-            <button type="button" data-book-service="cut"><img src="../assets/4/cut.webp" alt=""><strong>ตัดและจัดทรง</strong><small>60 นาที</small></button>
-            <button type="button" data-book-service="color"><img src="../assets/4/color.webp" alt=""><strong>ทำสีผม</strong><small>120 นาที</small></button>
-            <button type="button" data-book-service="wash"><img src="../assets/4/wash.webp" alt=""><strong>สระและไดร์</strong><small>45 นาที</small></button>
-            <button type="button" data-book-service="perm"><img src="../assets/4/perm.webp" alt=""><strong>ดัดผม</strong><small>120 นาที</small></button>
+            <button type="button" data-book-service="cut"><img width="623" height="623" src="../assets/4/cut.webp" alt=""><strong>ตัดและจัดทรง</strong><small>60 นาที</small></button>
+            <button type="button" data-book-service="color"><img width="623" height="623" src="../assets/4/color.webp" alt=""><strong>ทำสีผม</strong><small>120 นาที</small></button>
+            <button type="button" data-book-service="wash"><img width="623" height="623" src="../assets/4/wash.webp" alt=""><strong>สระและไดร์</strong><small>45 นาที</small></button>
+            <button type="button" data-book-service="perm"><img width="623" height="623" src="../assets/4/perm.webp" alt=""><strong>ดัดผม</strong><small>120 นาที</small></button>
           </div>
         </section>
       </details>
